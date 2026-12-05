@@ -341,7 +341,7 @@ window.ATLAS_LANDMARKS=AtlasLandmarks.mount({parent:readerLandmarkHost,data,read
 
 
 // v1.42: presentation changes consume the existing aggregates and source registry.
-const {mountReaderDesign}=await import('./reader-design.mjs');
+const {mountReaderDesign}=await import('./reader-design.mjs?v=1.42.2');
 const readerDesign=await mountReaderDesign({readContext:()=>({source:SOURCE,keys:P,from:state.start,to:state.end,idx:state.idx,role:state.role,view:savedReaderView})});
 const designBaseRender=render;render=function(){designBaseRender();readerDesign.refresh()};
 const designBaseTrends=renderTrends;renderTrends=function(){designBaseTrends();readerDesign.refreshCharts()};

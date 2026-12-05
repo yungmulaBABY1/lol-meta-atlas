@@ -85,6 +85,7 @@ export async function mountReaderDesign({readContext}) {
   if (quick) {
     quick.className = 'atlas-jumps'; quick.setAttribute('aria-label', 'Jump to a landmark');
     quick.innerHTML = '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14">7.22 Runes</a><a href="index.html?landmark=M_V1_17_S_12_10#sv=1&chapter=long&role=top&from=2022-01-12&to=2022-12-17&view=history&elig=PR_GE_1&date=2022-05-26">12.10 Durability</a>';
+    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.42.2'); link.href = url.pathname + url.search + url.hash; }
     sources.after(quick); quick.after(scope);
   }
   // All chart guides use the same setting; preserve it in the URL query without
@@ -172,7 +173,7 @@ export async function mountReaderDesign({readContext}) {
     for (const a of sources.querySelectorAll('[data-chapter-link]')) {
       if (a.dataset.chapterLink === 'timeline') continue;
       const target = a.dataset.chapterLink, view = c.view === 'popularity' && target === 'long' ? 'tables' : c.view;
-      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + (enabled ? '?landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
+      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.42.2' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
     }
     legacyEvents.setAttribute('aria-pressed', String(c.view === 'events'));
     if (c.view === 'events') methodology.open = true;
