@@ -1,3 +1,9 @@
+v1.42.2 — Versioned presentation assets
+
+Revisioned chapter, design-module and theme URLs prevent stale browser/CDN
+caches from mixing presentation revisions after deployment. Source-switch
+and quick-launch links retain the current release query. No data change.
+
 v1.42.1 — Landmark toggle correction
 
 Use a separate body presentation attribute so checkbox clicks cannot be
