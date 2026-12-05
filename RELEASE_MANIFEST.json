@@ -1,0 +1,418 @@
+{
+  "schema": "NEW25_AGGREGATE_RELEASE_1",
+  "release_version": "NEW25_v1.41",
+  "input_render_version": "NEW25_v1.40",
+  "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
+  "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
+  "builder_sha256": "da691b5c8e1ed77acdfdf6c0d547d2d1d2b2e9fce0346a44dad53a9496558702",
+  "policy_sha256": "d024fe1289892e3fd3fa9f28d36d3274901f98cfc6974b318b38017c36fb94c6",
+  "statistics_changed": false,
+  "raw_data_included": false,
+  "published": false,
+  "scope": "Computed aggregates plus source and dimension metadata; attribution added, layout cleanup deferred",
+  "source_dispositions": {
+    "HF01": "CONDITIONAL_SCOPED: pinned uploader card explicitly states CC BY 4.0; attribute and indicate aggregation; upstream scope remains documented",
+    "Champion.gg": "CONDITIONAL_SCOPED: explicit data licence not located in reviewed repository materials; no applicable prohibition established; proposed release is independently calculated factual aggregates, not a database mirror",
+    "taxonomy": "PASS_WITH_NOTICE: retain existing Wiki CC BY-SA 3.0 attribution and modification scope for relevant taxonomy-derived material",
+    "documentary": "PASS_FOR_INSPECTED_CONTENT: source metadata and short paraphrases; no quote/excerpt fields or raw article payload found",
+    "code": "PASS_FOR_PACKAGING: authored runtime; open-source licence assignment is optional and separate from public repository availability"
+  },
+  "legal_clearance_claim": false,
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "AGGREGATE_NOTICES.txt",
+      "bytes": 3162,
+      "sha256": "7faeb257436cee09ea69dbaa1a40fef6dd28ce18e2caa7a95df9c74d59fc92ea"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 715,
+      "sha256": "150b76b0922edef650febe69b8816dfa2f12658b5ee251f4642b370a6583d2fa"
+    },
+    {
+      "path": "TAXONOMY_ATTRIBUTION.txt",
+      "bytes": 1112,
+      "sha256": "e33470861403005b1e255c4225796f7ab86514fa0935dbb134fc748d37c91603"
+    },
+    {
+      "path": "assets/aggregate-notice.js",
+      "bytes": 657,
+      "sha256": "abf51af9ddde1ce25b96e8a9ad6a5cf4af6dd02673200ed384d4fc9cb562c1a6"
+    },
+    {
+      "path": "assets/annual_primary.png",
+      "bytes": 173564,
+      "sha256": "d89653e5536c4d7f588e3084a02545b632567afa028492540ba7f613243298cd"
+    },
+    {
+      "path": "assets/annual_retention.png",
+      "bytes": 64138,
+      "sha256": "68e953dead7bcdb1bc5324466d18dd544a034cc9e9a1cae57c1a8a63cd29956b"
+    },
+    {
+      "path": "assets/catalog.mjs",
+      "bytes": 5171,
+      "sha256": "6cd9be93f19b0ec25f717d0b864cea260a7a8ece498eaa3944a55277c5c39f7f"
+    },
+    {
+      "path": "assets/championgg_context.png",
+      "bytes": 80467,
+      "sha256": "77920f10233d28d1158aee70a4717bbf78005917018459c568718c7b2192f5b3"
+    },
+    {
+      "path": "assets/chapter-championgg.mjs",
+      "bytes": 72252,
+      "sha256": "b9d23ac74e593c20c80c2e37fe22dedba1033dee3624914874b83c70ea8d2b47"
+    },
+    {
+      "path": "assets/chapter-long.mjs",
+      "bytes": 72434,
+      "sha256": "7250ecb20f38938f83f9dff62748c288cb7eca9936ee3141ad2d3e51262b25d5"
+    },
+    {
+      "path": "assets/composition-championgg.json",
+      "bytes": 1486940,
+      "sha256": "f6a1539bc562e9259a793520ce6d4d288073694f41b1d42018aac2d5ba2abd4e"
+    },
+    {
+      "path": "assets/composition-long.json",
+      "bytes": 8862811,
+      "sha256": "3e0279a8c20d25fe36f4a553e706b243ad7a3ad148ea0f63de4983641cae84e5"
+    },
+    {
+      "path": "assets/composition.css",
+      "bytes": 2280,
+      "sha256": "4af12e564e9fc8071baf185320e0435c603a3f6fbd8f6cb38d1373c0ae0f3571"
+    },
+    {
+      "path": "assets/composition.js",
+      "bytes": 9628,
+      "sha256": "e3bdab45cec8f169fc42623b31ccbb9865936713608cb8ec9b8a5829e46d6f84"
+    },
+    {
+      "path": "assets/data/catalog-all.json",
+      "bytes": 10653627,
+      "sha256": "bda5cabc9edf0a8035edd9834980ac0a68b21c27982f6327df34f445c8719dc9"
+    },
+    {
+      "path": "assets/data/catalog-reviewed.json",
+      "bytes": 564583,
+      "sha256": "1eeeb86b355dcb252ae2e94a8e87ba941ad3ccef0ea2104ef9fbdb2343353878"
+    },
+    {
+      "path": "assets/data/catalog-timing.json",
+      "bytes": 70214,
+      "sha256": "2311ec23c532fbcb3fb3513994800f2044abd8f345201638953b647d30d9adb4"
+    },
+    {
+      "path": "assets/data/championgg-base.json",
+      "bytes": 10134,
+      "sha256": "340159699a39f6723e6a7cc49aa52bc99ab705cafceba89e31c30d182530c177"
+    },
+    {
+      "path": "assets/data/championgg-classes-ALL_PUBLISHED_FLAGGED.json",
+      "bytes": 417127,
+      "sha256": "a12bbd35a07e2969397d3d8f55ecef6dd20279046c345fec42ed74480e3938f9"
+    },
+    {
+      "path": "assets/data/championgg-classes-PRIMARY_QC.json",
+      "bytes": 416667,
+      "sha256": "596078aff5f650405303bf9389cefea6546b18ea9b9fff3ed8445caf13c71c94"
+    },
+    {
+      "path": "assets/data/championgg-classes-QC_N_GE_1000.json",
+      "bytes": 401844,
+      "sha256": "d496fa9880482f0974e7e2e0c4226dbc1fc34d3364cd9ec933ee77e1ae6a803d"
+    },
+    {
+      "path": "assets/data/championgg-classes-QC_N_GE_2500.json",
+      "bytes": 375088,
+      "sha256": "27ff854d20c88df7b34ec960ccacfe76c2cecbd05bb035fb9398f24691dae67d"
+    },
+    {
+      "path": "assets/data/championgg-documentary.json",
+      "bytes": 116947,
+      "sha256": "cde03af180b5c65c820ee79eeaeb3a7ae6b262636552328c75b9c4ae76ceaa1f"
+    },
+    {
+      "path": "assets/data/championgg-pool-ALL_PUBLISHED_FLAGGED.json",
+      "bytes": 358982,
+      "sha256": "06e2461537a579741ff20477450f9b77bff142f024167b75425cd10d782b2dc2"
+    },
+    {
+      "path": "assets/data/championgg-pool-PRIMARY_QC.json",
+      "bytes": 359606,
+      "sha256": "e9fb1b5ffc3b9b542bdb79a2df971ed9a2c3f64fb55d870ac1ca6009cd1d14df"
+    },
+    {
+      "path": "assets/data/championgg-pool-QC_N_GE_1000.json",
+      "bytes": 351780,
+      "sha256": "c28723d1cf3275ea7938ec6ad3c6abea3f3b638923f9c0cacedab9a4182da4b6"
+    },
+    {
+      "path": "assets/data/championgg-pool-QC_N_GE_2500.json",
+      "bytes": 348318,
+      "sha256": "270fc84bd434a0dbbb98126e14e8975c0b5f9c515deb1d6ed80969d78ea1259d"
+    },
+    {
+      "path": "assets/data/long-base.json",
+      "bytes": 63487,
+      "sha256": "1869fd8daf64bba8aa8d4a9b0a241db4b17c362936ab5c7a966ae5c2e53004d8"
+    },
+    {
+      "path": "assets/data/long-classes-COMMON_LISTED_QC.json",
+      "bytes": 1019770,
+      "sha256": "d5d5f9b2b09b95c31e1c9c7b0355b6c3412ac81295851ed5a89b51f3490cc8a4"
+    },
+    {
+      "path": "assets/data/long-classes-ENDPOINTS_FLAGGED.json",
+      "bytes": 1055967,
+      "sha256": "3695669f01bf67214293f4e601e3f0a98345012de0223afb0038e15011f3c8a3"
+    },
+    {
+      "path": "assets/data/long-classes-PRIMARY_QC.json",
+      "bytes": 1055969,
+      "sha256": "b47cbdfe56b0f587353275ada54157f1942450837d325b4019678ef34a9593cd"
+    },
+    {
+      "path": "assets/data/long-classes-PR_GE_1.json",
+      "bytes": 1027191,
+      "sha256": "37ba0ae538e03acb5524984d310b7001491538dd79620e41bea75f9155537cb4"
+    },
+    {
+      "path": "assets/data/long-classes-PR_GE_2.json",
+      "bytes": 996926,
+      "sha256": "d40fb79484d362c23e06e0cfc4d984c30d940fe8b5dfaf72252ead7b783e9342"
+    },
+    {
+      "path": "assets/data/long-documentary.json",
+      "bytes": 116947,
+      "sha256": "cde03af180b5c65c820ee79eeaeb3a7ae6b262636552328c75b9c4ae76ceaa1f"
+    },
+    {
+      "path": "assets/data/long-pool-COMMON_LISTED_QC.json",
+      "bytes": 607507,
+      "sha256": "0cc0cd2ca3b80193c268ac231389b62f9d943e17892dd662d131cc1bb46d4b11"
+    },
+    {
+      "path": "assets/data/long-pool-ENDPOINTS_FLAGGED.json",
+      "bytes": 634070,
+      "sha256": "87d351e2284322de43fadc4e6fd314b78975cec5047de87f953928d08c6cd896"
+    },
+    {
+      "path": "assets/data/long-pool-PRIMARY_QC.json",
+      "bytes": 632776,
+      "sha256": "bcacc4dd4e297f0b70935bee39fac5054ba3ae92a5d7b1fb6d02edee8a8cd884"
+    },
+    {
+      "path": "assets/data/long-pool-PR_GE_1.json",
+      "bytes": 614101,
+      "sha256": "26c7e980796c4a5e183e20616cf6870275026fcd4451da436a62ac9d407c9eb9"
+    },
+    {
+      "path": "assets/data/long-pool-PR_GE_2.json",
+      "bytes": 601070,
+      "sha256": "49881ea15029717438f608fe386e0128a00194c2ddcbe95731649adc086dc5c8"
+    },
+    {
+      "path": "assets/data/popularity-PRIMARY_QC.json",
+      "bytes": 297003,
+      "sha256": "cd37d5a46ffc1a82e7c1ae16cf89da4e912ab21b6a8d83ddc97e3ed49f73f55c"
+    },
+    {
+      "path": "assets/data/popularity-PUBLISHED_COUNT_POOL.json",
+      "bytes": 296799,
+      "sha256": "d13bdde13a3480827af5170191f6f3e866ce837ffb8cde9e904091f199b91293"
+    },
+    {
+      "path": "assets/data/popularity-QC_N_GE_1000.json",
+      "bytes": 296367,
+      "sha256": "bd87453ff83be43b2be34b3a3701c746b392898782e90dcb614cd5f014fdf0b7"
+    },
+    {
+      "path": "assets/data/popularity-QC_N_GE_2500.json",
+      "bytes": 292754,
+      "sha256": "77cb5e28c47db141a51bdc482eed0896848c97e4a5198793db3bd8f7a7e0fda5"
+    },
+    {
+      "path": "assets/data/thresholds-championgg-ALL_PUBLISHED_FLAGGED.json",
+      "bytes": 24977,
+      "sha256": "04afb6ae8e5d9daf191c225eb2972b4b0b855e75b316af38ae046f6336bc3999"
+    },
+    {
+      "path": "assets/data/thresholds-championgg-PRIMARY_QC.json",
+      "bytes": 25096,
+      "sha256": "17c781b2c5eee203980b483bf5ef836f6d8dc024b78ef2dc84a65523919cadb1"
+    },
+    {
+      "path": "assets/data/thresholds-championgg-QC_N_GE_1000.json",
+      "bytes": 23922,
+      "sha256": "384bf1de942b55c838589937c7b4a35862a34ff99cc7acb23e6b620d33449e76"
+    },
+    {
+      "path": "assets/data/thresholds-championgg-QC_N_GE_2500.json",
+      "bytes": 23829,
+      "sha256": "f86d5f7995b422597e81109802e2621bd7041f94830533008cf73e2ca53e9942"
+    },
+    {
+      "path": "assets/data/thresholds-long-COMMON_LISTED_QC.json",
+      "bytes": 124745,
+      "sha256": "10115b421a60cb47140969c465e1b886300fb6b7a31ca659f33d400918658763"
+    },
+    {
+      "path": "assets/data/thresholds-long-ENDPOINTS_FLAGGED.json",
+      "bytes": 128328,
+      "sha256": "b63369b3a3ee17aeb63c8a2f6ae99790494a0820d702c49ae39c6016102dcb39"
+    },
+    {
+      "path": "assets/data/thresholds-long-PRIMARY_QC.json",
+      "bytes": 127795,
+      "sha256": "614896e9b63da8bb410f0c37ecdea4da5d4f797594ab536cac455b2931eb53a2"
+    },
+    {
+      "path": "assets/data/thresholds-long-PR_GE_1.json",
+      "bytes": 124063,
+      "sha256": "09e2e8591557fc24568a5c6852f4fa060bcc063c6ad673378d84440757c56a86"
+    },
+    {
+      "path": "assets/data/thresholds-long-PR_GE_2.json",
+      "bytes": 124010,
+      "sha256": "a9c267656e78f56367de8bfa0ee1e3de98fd12ba10cd207c0aa81039b5740e86"
+    },
+    {
+      "path": "assets/landmarks-data.json",
+      "bytes": 46015,
+      "sha256": "65618401b7b9189758a034eb8a678530e021907ba92454871d37c4eaab41610a"
+    },
+    {
+      "path": "assets/landmarks.js",
+      "bytes": 7198,
+      "sha256": "0679a355dafa74111ae02f756edaf7209446fbd8b19d9725d5e16527454e11b3"
+    },
+    {
+      "path": "assets/load-data.mjs",
+      "bytes": 1934,
+      "sha256": "66f62e21f5fd90b4827eed07986e82e943f8dfd633db18ee161421ec8f957a85"
+    },
+    {
+      "path": "assets/mobile-delivery.css",
+      "bytes": 1414,
+      "sha256": "3acedc0063e3962db81a7ad99a7607f891978130ef1801e4d66634b872a25702"
+    },
+    {
+      "path": "assets/phone-presentation.js",
+      "bytes": 788,
+      "sha256": "9234d1c5225d66dc1696f72433cb7152e0e070ba992d430ee901c823dbddb903"
+    },
+    {
+      "path": "assets/popularity-index.mjs",
+      "bytes": 638,
+      "sha256": "4c52981ad7644123aff8593c134c48600a6a319ec31e3223a0e7ff0bb62d2c51"
+    },
+    {
+      "path": "assets/popularity.css",
+      "bytes": 1882,
+      "sha256": "264eaae7f06f10256b0eede38a74da05694161761caa3dfe978f6d4841538bc8"
+    },
+    {
+      "path": "assets/popularity.mjs",
+      "bytes": 10736,
+      "sha256": "becfbf3cc41966d6bdaf43dfffe1c4bb2388109e4155b50dd412994737c517b3"
+    },
+    {
+      "path": "assets/quick-starts.json",
+      "bytes": 1063,
+      "sha256": "edf0e98692d014f04f162eadc8173bffd96ffe7d82fc6dac4ad13a0a8724b616"
+    },
+    {
+      "path": "assets/reader-labels.js",
+      "bytes": 1138,
+      "sha256": "42cc868bf35841f873361f2f690790f3f610310139461d2c92267db8871fd086"
+    },
+    {
+      "path": "assets/reader.css",
+      "bytes": 1822,
+      "sha256": "850e306d7a9fa7ea765c2ddc7e6d8560445b1e886c2ecefc977e63491dc5f526"
+    },
+    {
+      "path": "assets/sensitivity_ratios.png",
+      "bytes": 277546,
+      "sha256": "98fdecd664a39db6eb78e08d8a52f3a6a8bd287e36ad928f9c039bcb355d6bc6"
+    },
+    {
+      "path": "assets/taxonomy_retention.png",
+      "bytes": 67505,
+      "sha256": "45c0584157907b3b97bd98a14382aba562d27c4b14cb30b5e16f9c325075b25f"
+    },
+    {
+      "path": "assets/threshold-index.mjs",
+      "bytes": 1622,
+      "sha256": "ab5e028a91c1cdc9a96c48fd11099cb9c4ea34d6d21b7162b8a4bd06f3f47abd"
+    },
+    {
+      "path": "assets/thresholds.mjs",
+      "bytes": 1073,
+      "sha256": "6b0db7609cf2ed81a83a4027cd64632fe46e2b5367135863765fbbd04737d5e1"
+    },
+    {
+      "path": "assets/view-state.js",
+      "bytes": 6242,
+      "sha256": "780901223e4cdc1992b6b9f0dbefc0ec7ee5efa7064613b668491ec04e19a092"
+    },
+    {
+      "path": "attribution.html",
+      "bytes": 2416,
+      "sha256": "013c697b779616da71adb05cfe9a06766504719f5941412ab360cc91fa0c2317"
+    },
+    {
+      "path": "audit.html",
+      "bytes": 3811,
+      "sha256": "0dd8475bb61e769b9c88b5b9a731f86aa3e266537317f06c2073ee614fc67cf0"
+    },
+    {
+      "path": "championgg.html",
+      "bytes": 29968,
+      "sha256": "1cfb4cdafed7db2c6e3fbdbda66d382d55ff6a9fb95092fc44772570545c4fd5"
+    },
+    {
+      "path": "chronology.html",
+      "bytes": 7214,
+      "sha256": "778836ab522bad4bda5bfe476f967284681efb39b10028ef6050a652071206d3"
+    },
+    {
+      "path": "eligibility.html",
+      "bytes": 4393,
+      "sha256": "c625062ebfed3854be8c136ec17004518bda8bcd6f775bbe4bad2e79e0690dc6"
+    },
+    {
+      "path": "era-evidence.html",
+      "bytes": 13520,
+      "sha256": "0a512c1273b52ca8e2d9c21a7aa9b929bbf736e5411b81bf85b33cfd705121e8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 30772,
+      "sha256": "e9d0d7799548ac013eff3502ad0192af479753643e638473e63e563629f6827c"
+    },
+    {
+      "path": "methods.html",
+      "bytes": 6448,
+      "sha256": "48ad1c480f758fb40e02b5591d4360b2fb7a0567a2aea74542866817030a4da3"
+    },
+    {
+      "path": "milestones.html",
+      "bytes": 403208,
+      "sha256": "b76fc2fc9c25a5ace5eba43995c69dbd5bb36243ffb332614684e0c8cf0391a4"
+    },
+    {
+      "path": "timeline.html",
+      "bytes": 246466,
+      "sha256": "00b6b37ef8e39017e664b09aa617c23c1c10fccd8b9a16cfde4fca64a1c10e05"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meta Atlas | Spread and movement</title><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader-labels.js"></script><style>body{font:17px/1.65 system-ui,sans-serif;max-width:1050px;margin:0 auto;padding:24px;background:#091724;color:#dceaf2}a{color:#8ec9ed}nav{display:flex;gap:24px;flex-wrap:wrap}h1{font-size:2.2rem;line-height:1.15}h2{font-size:1.3rem;margin-top:36px}img{display:block;width:100%;background:white;margin:16px 0;border-radius:8px}p{white-space:pre-line;max-width:85ch}strong{color:#e4bd78}</style><nav><a href="index.html">Long listed-role history</a><a href="championgg.html">Champion.gg history</a></nav><h1>Spread and movement through time</h1><p><strong>Later medians are lower in every position under all five existing long-source rules.</strong> This supports the visual impression in the reported summaries. Historical game counts are unavailable, so it does not establish that underlying balance volatility decreased.</p><h2>Annual primary summaries</h2><img src="assets/annual_primary.png" alt="Annual median IQR and centered shape movement, by position"><h2>All 150 comparisons</h2><img src="assets/sensitivity_ratios.png" alt="Later over early median ratios by all six metrics, five roles and five policies"><h2>Separate Champion.gg context eras</h2><img src="assets/championgg_context.png" alt="Era medians of IQR and centered shape movement; the singleton era has no movement statistic"><p>WHAT THE DESCRIPTIVE AUDIT FOUND
+In the long listed-role source, the 2018–2025 median is lower than the
+2015–2017 median in all 150 exported comparisons: 6 metrics x 5 roles x 5
+existing rules. These related sensitivity checks are not independent tests.
+Both within-observation spread and adjacent-observation movement are lower
+later. The calendar blocks are exploratory, following exposure to the charts;
+2018 is not a detected gameplay breakpoint. No p-values or inferential
+intervals are reported. Annual results and all comparisons are retained.</p><p>METRICS
+Spread: IQR; P90-P10; fractional top/bottom 10% mean-WR gap.
+Raw movement: mean absolute adjacent change of Q10, Q25, Q50, Q75, Q90.
+Centered shape movement: subtract each observation median, then average
+absolute adjacent changes of the four nonmedian quantiles.
+Location movement: absolute adjacent median change.
+Units: percentage points; movement per adjacent observation, not per day.
+Annual pair summaries require both endpoints inside the year. Block pair
+summaries require both endpoints inside the block. Missing/held grid slots
+break adjacency. Champion.gg context-era boundaries also break adjacency.</p><p>LIMITS
+Long history: 259 usable observations, 2015-02-21 to 2025-11-29; historical
+game N and per-point populations/windows unknown. Fixed source-listed role
+universe, not observed historical role use. Displayed popularity cutoffs do
+not establish game counts or precision. Common-listed QC follows 157 raw
+keys before QC and does not guarantee constant post-QC composition.
+Modern reference labels do not verify historical kits. Three contributors
+is a display threshold, not a power claim. Changes in sampling, game volume,
+rounding, source processing, windows, and champion composition remain viable
+explanations. These summaries cannot identify noise-corrected balance
+volatility or causal patch effects.
+Champion.gg: separate published inferred-role subset; documented pooled
+Platinum–Challenger four-region intent. Unknown exact queues, timing and
+weights. 49 snapshots, 5.10 to 7.11; 7.5 absent. Never pooled with the long
+source. Singleton era 6.1 has no within-era movement statistic.</p><script src="assets/aggregate-notice.js"></script></html>

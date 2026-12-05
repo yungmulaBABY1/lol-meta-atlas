@@ -1,0 +1,51 @@
+META ATLAS — SOURCES AND LICENCE SCOPE
+
+This candidate contains computed summaries, authored displays and documentary
+metadata. It omits the source databases, per-champion performance row exports,
+match/player records, original article bodies and private research history.
+
+Long history: HakimT / lol-champion-ranked-stats, pinned revision
+f4e41f8fa30922039f85338cb916dda6e15e872b. The pinned uploader card explicitly
+labels the dataset CC BY 4.0. Changes: eligibility filters, role/group summaries,
+WR distribution buckets, strict thresholds and charts. The source populations
+and historical-count limitations stated in the atlas remain applicable.
+https://huggingface.co/datasets/HakimT/lol-champion-ranked-stats
+https://creativecommons.org/licenses/by/4.0/
+The uploader's grant is recorded at its stated scope; it does not independently
+verify every upstream aggregator's rights or the dataset card's population claims.
+
+Champion.gg: factual summaries calculated from the archived joel1st/championweb
+database history. No provider database or provider frontend is redistributed.
+The reviewed repository README, package metadata, FAQ, footer and complete
+current tree did not identify an explicit data redistribution licence. Public
+access is not itself a data licence. This evidence gap is not a determination
+that independently computed factual summaries are prohibited.
+https://github.com/joel1st/championweb
+
+Taxonomy: League of Legends Wiki / Weird Gloop contributors, ChampionData/data
+revision 4098040 and Champion_classes revision 4060052. Parsed IDs, names and
+listed subclasses were normalized and projected as a fixed modern reference;
+primary-label choices and derived group tables are modifications. Relevant
+Wiki-derived metadata and taxonomy artifacts retain CC BY-SA 3.0 scope to the
+extent the source licence applies. No contributor endorsement is implied.
+https://wiki.leagueoflegends.com/en-us/Module:ChampionData/data?oldid=4098040
+https://wiki.leagueoflegends.com/en-us/Champion_classes?oldid=4060052
+https://creativecommons.org/licenses/by-sa/3.0/
+This notice does not relicense unrelated provider statistics or all project code.
+
+Documentary sources: originating authors retain their rights. The atlas provides
+source titles, dates, locators and hashes with short factual paraphrases and
+qualified historical accounts. Full articles are not included. Sources are not
+represented as endorsing the atlas or certifying statistical eras/effects.
+
+Game identity: Riot Games owns the relevant game identity and associated IP.
+The shared fan-project/non-endorsement notice is displayed by
+assets/aggregate-notice.js. Policy reference: https://www.riotgames.com/en/legal
+The candidate introduces no Riot logo, champion artwork or provider UI assets.
+
+Authored code: this audit assigns no new software licence. Public repository
+availability and an open-source reuse grant are separate choices. Do not label
+the full bundle MIT, CC BY or CC BY-SA as if one grant covered every component.
+
+Scope: these are provenance and release-design statements. The candidate does
+not certify all possible copyright, contractual or database-right questions.

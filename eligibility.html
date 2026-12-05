@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meta Atlas | Champion-pool rules</title><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader-labels.js"></script><style>body{font:17px/1.65 system-ui,sans-serif;background:#091724;color:#dbe9f1;max-width:1080px;margin:auto;padding:24px}a{color:#8ac7e7}nav{display:flex;gap:24px;flex-wrap:wrap}h1{line-height:1.2;font-size:2.1rem}h2{margin-top:36px}p{max-width:84ch;white-space:pre-line}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:12px;border:1px solid #3c586b;text-align:left}th{background:#183447}img{width:100%;display:block;background:#fff;border-radius:8px}.scroll{overflow:auto}</style><nav><a href="index.html">Long history</a><a href="championgg.html">Champion.gg</a><a href="audit.html">Previous distribution audit</a></nav><h1>Eligibility defaults, with coverage visible</h1><p>Conditional defaults: displayed popularity ≥1% in the long chapter; observed source N ≥1,000 in Champion.gg. The unfiltered QC view and stricter screens remain available. These source-specific screens do not establish equivalent populations or calibrated precision.</p><div class="scroll"><table><tr><th>Source / screen</th><th>Retained row-observations</th><th>Share of source QC pool</th></tr><tr><td>Long: displayed rate ≥1%</td><td>41,276 / 49,237</td><td>83.8%</td></tr><tr><td>Long: displayed rate ≥2%</td><td>34,603 / 49,237</td><td>70.3%</td></tr><tr><td>Champion.gg: N ≥1,000</td><td>8,989 / 9,551</td><td>94.1%</td></tr><tr><td>Champion.gg: N ≥2,500</td><td>7,889 / 9,551</td><td>82.6%</td></tr></table></div><h2>Historical filtering cost</h2><img src="assets/annual_retention.png" alt="Annual percentage of primary listed champion-role observations retained by the 1 percent screen"><h2>Displayable reference cells retained</h2><img src="assets/taxonomy_retention.png" alt="Retention of broad class and subclass cells originally displayable under primary QC"><p>TABLE DISPLAY
+Top/bottom five is displayable everywhere under both defaults.
+Fixed k groups require &gt;=2k eligible champions; this is a nonoverlap display
+rule. Larger groups remain blank if unsupported. BOT Top 15 is unavailable
+throughout both sources even before adding a floor. Do not fill with zero,
+change k silently, or weaken the rule. Fractional tails remain selectable.
+Counts and share use different denominators; show eligible champion n.</p><p>REFERENCE CLASSES
+Only cells with &gt;=3 distinct champions display a WR summary. Displayable-cell
+retention is relative to cells displayable in PRIMARY_QC at the same date,
+position, level and label. Modern reference taxonomy does not verify historical
+kits. Fixed long-source listed roles do not reconstruct historical lane use.
+Long &gt;=1% retains 3,846/4,055 baseline displayable broad-class cells (94.8%)
+and 5,061/5,909 subclass cells (85.6%). Champion.gg N&gt;=1,000 retains 844/853
+broad-class cells (98.9%) and 1,219/1,245 subclass cells (97.9%).
+Three contributors is a display rule, not statistical power.</p><p>MEMBERSHIP STABILITY
+Jaccard is intersection/union of adjacent eligible sets. Incumbent retention
+conditions on eligibility at the first point and primary presence at the next.
+Screen entries/exits are counted among primary members shared by both points.
+Totals are events, not unique champions: long &gt;=1% 476 entries / 435 exits;
+&gt;=2% 996/973; Champion.gg N&gt;=1,000 48/99; N&gt;=2,500 133/225.
+No gap/held-date or Champion.gg era-boundary pairs are bridged. Membership
+turnover can reflect threshold rounding, sample/window changes or processing,
+and must not be described as historical lane movement or a gameplay shift.</p><p>LIMITS AND EXPOSURE
+The long popularity denominator and historical game N remain unverified.
+A popularity floor does not prove that single-game estimates are excluded.
+Champion.gg observed N does not establish independent game samples, exact wins,
+queue weights or calibrated precision. The two source screens are not equivalent.
+Candidate defaults and coverage metrics were recorded before this calculation,
+AFTER exposure to previous WR charts. This is an exploratory review, not a
+preregistration. Selection does not optimize WR patterns or apparent smoothness.</p><script src="assets/aggregate-notice.js"></script></html>

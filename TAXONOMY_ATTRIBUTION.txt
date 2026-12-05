@@ -1,0 +1,9 @@
+Taxonomy source: League of Legends Wiki / Weird Gloop contributors.
+Module:ChampionData/data revision 4098040, timestamp 2026-11-28T06:58:22Z.
+https://wiki.leagueoflegends.com/en-us/Module:ChampionData/data?oldid=4098040&action=raw
+Retrieved 2026-12-03 UTC. Frozen raw SHA256 e15827037a3b69c7815d97ba9d3ec8fd02ae859734ef5d1046284dff3a0d7ad4.
+Reference class hierarchy: https://wiki.leagueoflegends.com/en-us/Champion_classes?oldid=4060052
+Wiki footer states CC BY-SA 3.0; additional terms may apply.
+License: https://creativecommons.org/licenses/by-sa/3.0/
+Changes: parsed numeric champion IDs, names, release dates and listed subclasses; normalized names to candidate source slugs; proposed first-listed label only for structural cell-count feasibility; added ambiguity, projection and audit flags. No claim of contributor endorsement or historical kit-valid mapping.
+Derived taxonomy reference and taxonomy cell tables retain attribution and are offered under CC BY-SA 3.0 to the extent the source license applies. Other package files and external provider datasets do not inherit permission from this notice.
