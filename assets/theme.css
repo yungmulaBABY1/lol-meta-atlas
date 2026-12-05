@@ -70,8 +70,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .atlas-reader .reader-tabs:has(button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
   .atlas-reader .reader-tabs button{padding:8px 5px;font-size:.875rem;min-height:44px}
   .atlas-reader .reader-controls>.toolbar{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;width:100%}
-  .atlas-reader[data-reader-view=tables] .atlas-jumps,.atlas-reader[data-reader-view=tables] .reader-heading{display:none}
-  .atlas-reader[data-reader-view=tables] .reader-controls{grid-template-areas:"tabs" "filters" "time" "note"}
+  .atlas-reader[data-reader-mode=tables] .atlas-jumps,.atlas-reader[data-reader-mode=tables] .reader-heading{display:none}
+  .atlas-reader[data-reader-mode=tables] .reader-controls{grid-template-areas:"tabs" "filters" "time" "note"}
   .atlas-reader .reader-controls .toolbar>.control{width:auto;min-width:0}.atlas-reader .reader-mobile-role{display:block}.atlas-reader .reader-controls #roleControls{display:none}
   .atlas-reader .reader-controls .toolbar select,.atlas-reader .reader-controls .reader-heading select,.atlas-reader .reader-controls .timeline-controls select{font-size:16px;min-height:44px}
   .atlas-reader .reader-controls .timeline-controls{display:grid;grid-template-columns:44px 52px 44px minmax(110px,1fr);gap:6px}
