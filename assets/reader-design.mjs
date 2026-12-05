@@ -164,7 +164,7 @@ export async function mountReaderDesign({readContext}) {
   }
   function refresh() {
     const c = readContext();
-    document.body.dataset.readerView = c.view;
+    document.body.dataset.readerMode = c.view;
     const poolNote = document.getElementById('readerNote');
     // The selected pool already has a visible label. Keep hold/error/saved-view
     // notices beside the controls and the full source details in the footer.
@@ -183,7 +183,7 @@ export async function mountReaderDesign({readContext}) {
   if (landmarkHost) methodBody.append(landmarkHost);
   window.addEventListener('atlas:chart-rendered', refreshCharts);
   document.addEventListener('click', event => {
-    if (event.target.closest('[data-reader-view]')) queueMicrotask(refresh);
+    if (event.target.closest('button[data-reader-view]')) queueMicrotask(refresh);
   });
   try {
     const response = await fetch('assets/landmarks-data.json'); if (!response.ok) throw Error('Landmarks unavailable');
