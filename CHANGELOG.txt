@@ -1,3 +1,9 @@
+v1.42.1 — Landmark toggle correction
+
+Use a separate body presentation attribute so checkbox clicks cannot be
+mistaken for view-tab actions. This also keeps class lazy-loading selectors
+scoped to the existing tab controls. No data, geometry or scientific rules change.
+
 v1.42 — Reader design and chart context
 
 Compact three-way chapter navigation; smaller Jump to links; larger table text

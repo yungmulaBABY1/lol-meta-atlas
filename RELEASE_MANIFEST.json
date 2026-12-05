@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.42",
+  "release_version": "NEW25_v1.42.1",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 973,
-      "sha256": "462b382f080e638eebb2f7225379736250beada6f1f0a699b1d13670eeaae331"
+      "bytes": 1245,
+      "sha256": "85742c6d0f2e0047eecc3b1c8d81ad21b65c879e09031e6b811c7bc1f077ad5d"
     },
     {
       "path": "README.txt",
@@ -336,8 +336,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 13367,
-      "sha256": "2a968b85c7d670ab8b1fe4597da46848b134522a782749c69fea9a02396123b1"
+      "bytes": 13373,
+      "sha256": "e08ce7277d3b64970eb21b341bc0f9808de13e80b55239b275bf043c1cbd6c74"
     },
     {
       "path": "assets/reader-labels.js",
@@ -362,7 +362,7 @@
     {
       "path": "assets/theme.css",
       "bytes": 11748,
-      "sha256": "b59de1b49f7f62999088bc05bb8e7da6f9b4891945ab3aefe1fd3588b4f885da"
+      "sha256": "068985b6dd586c04f74e67ba54a92f1487a42426bc82b8003854509a80ce4388"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -435,8 +435,8 @@
       "sha256": "6dd978bb9054929c196832bd185cefa4ce0f3698d3f55a2dd7fe5bdf605c9ba6"
     }
   ],
-  "previous_public_commit": "f5f169a04707c29cac68931837a7af72ba282992",
-  "presentation_revision": "Compact reader, larger tables, saved Bottom 15, documentary chart guides",
+  "previous_public_commit": "fdb976f5b19037a126091ab30fa4128647bb74f2",
+  "presentation_revision": "v1.42 reader design; isolate presentation state from view-tab selectors",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {
