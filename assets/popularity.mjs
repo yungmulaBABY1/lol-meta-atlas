@@ -38,7 +38,7 @@ export function mountPopularity({host,read,change,savedView}){
     svg+=`<line x1="${x(context.keys.indexOf(context.patch))}" x2="${x(context.keys.indexOf(context.patch))}" y1="${T}" y2="${H-B}" stroke="#d9e8ed" stroke-dasharray="3 5"/>`;
     const ticks=[...new Set([context.from,Math.round((context.from+context.to)/2),context.to])];for(const i of ticks)svg+=`<text x="${x(i)}" y="${H-17}" text-anchor="middle">${esc(context.keys[i])}</text>`;
     svg+='</svg>';find('popChart').innerHTML=svg;
-    const legend=document.createElement('div');legend.className='pop-legend';p.groups.forEach((label,j)=>{const s=document.createElement('span');s.style.color=COLORS[j%COLORS.length];s.textContent=label;legend.append(s);});find('popChart').append(legend);
+    const legend=document.createElement('div');legend.className='pop-legend';p.groups.forEach((label,j)=>{const s=document.createElement('span');s.style.color=COLORS[j%COLORS.length];s.textContent=label;legend.append(s);});find('popChart').append(legend);window.dispatchEvent(new Event('atlas:chart-rendered'));
     find('popTable').innerHTML=!g?.display_allowed?'<p>Selected-slot values are unavailable. The history retains the surrounding observations.</p>':`<table><caption>${esc(context.role.toUpperCase())} · patch ${esc(context.patch)} · ${esc(POLICIES[p.policy])}</caption><thead><tr><th>Reference group</th><th>Pool share</th><th>Reported appearances</th><th>Champions</th></tr></thead><tbody>${p.groups.map(label=>{const c=g[p.level][label];return `<tr><th scope="row">${esc(label)}</th><td>${(100*c[1]).toFixed(2)}%</td><td>${number(c[0])}</td><td>${c[2]}${c[3]?' · singleton':''}</td></tr>`;}).join('')}</tbody></table>`;
   }
   async function render(){

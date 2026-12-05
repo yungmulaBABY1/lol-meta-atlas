@@ -57,8 +57,8 @@ window.ATLAS_INCOMING_VIEW=new URLSearchParams(location.hash.slice(1)).get("view
 const D=INITIAL_DATA,P=D.meta.patches,R=D.meta.roles;for(const dd of Object.values(D.stats))for(const rr of Object.values(dd))for(const role of Object.keys(rr))rr[role]=Object.fromEntries(D.meta.stat_fields.map((k,i)=>[k,rr[role][i]]));
 const NAMES={top:'Top',jungle:'Jungle',middle:'Middle',bottom:'Bottom',support:'Support'},SHORT={top:'TOP',jungle:'JG',middle:'MID',bottom:'BOT',support:'SUP'},COL={top:'#76cdb5',jungle:'#b4a2db',middle:'#e4bc72',bottom:'#78b5f0',support:'#e698ad'};
 const RAW_BINS=D.meta.raw_bucket_intervals,BUCKET_LABELS=['<47%','47–48%','48–49%','49–50%','50–51%','51–52%','52–53%','53–54%','54–55%','>55%',...THRESHOLDS.map(x=>x.label)];
-const FIXED=[['Top 5','top_5_mean_WR',5],['Top 10','top_10_mean_WR',10],['Top 15','top_15_mean_WR',15],['Bottom 5','bottom_5_mean_WR',5],['Bottom 10','bottom_10_mean_WR',10],['Avg WR','WR_mean',0]],QUANT=[['Top 10%','top_10pct_mean_WR',0],['Top 20%','top_20pct_mean_WR',0],['Bottom 10%','bottom_10pct_mean_WR',0],['Bottom 20%','bottom_20pct_mean_WR',0],['Avg WR','WR_mean',0]];
-const METRICS=[...FIXED.slice(0,-1),['Bottom 15','bottom_15_mean_WR',15],...QUANT.slice(0,-1),['Avg WR','WR_mean',0],['Median WR','WR_median',0]];
+const FIXED=[['Top 5','top_5_mean_WR',5],['Top 10','top_10_mean_WR',10],['Top 15','top_15_mean_WR',15],['Bottom 5','bottom_5_mean_WR',5],['Bottom 10','bottom_10_mean_WR',10],['Bottom 15','bottom_15_mean_WR',15],['Avg WR','WR_mean',0]],QUANT=[['Top 10%','top_10pct_mean_WR',0],['Top 20%','top_20pct_mean_WR',0],['Bottom 10%','bottom_10pct_mean_WR',0],['Bottom 20%','bottom_20pct_mean_WR',0],['Avg WR','WR_mean',0]];
+const METRICS=[...FIXED.slice(0,-1),...QUANT.slice(0,-1),['Avg WR','WR_mean',0],['Median WR','WR_median',0]];
 const LAST=P[P.length-1],LEVELS=D.meta.labels,DATE_MS=P.map(x=>Date.parse(x+'T00:00:00Z'));
 const state={idx:P.length-1,role:'top',elig:(D.meta.eligibilities.includes(window.ATLAS_INCOMING_ELIG)?window.ATLAS_INCOMING_ELIG:"PR_GE_1"),unit:'count',mode:'fixed',tail:'top_5_mean_WR',bucket:4,start:0,end:P.length-1,level:'subclass',groups:['Juggernaut','Assassin','Enchanter'],cell:null};let timer=null,drag=null;
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(x,n=2)=>x==null?'—':Number(x).toFixed(n),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tip=x=>`data-tip="${esc(x)}"`;
@@ -327,10 +327,19 @@ const compositionPanel=AtlasComposition.mount({dataUrl:"assets/composition-long.
 const compositionOriginalRenderTables=renderTables;renderTables=function(){compositionOriginalRenderTables();compositionPanel.refresh()};window.ATLAS_COMPOSITION=compositionPanel;
 
 
-const readerLandmarkHost=document.createElement('div');document.getElementById('chapterScope').after(readerLandmarkHost);
+const readerLandmarkHost=document.createElement('div');readerLandmarkHost.id='readerLandmarkHost';document.getElementById('chapterScope').after(readerLandmarkHost);
 fetch('assets/landmarks-data.json').then(r=>{if(!r.ok)throw Error('Historical landmarks unavailable');return r.json()}).then(data=>{
 window.ATLAS_LANDMARKS=AtlasLandmarks.mount({parent:readerLandmarkHost,data,readContext:()=>({source:"long",keys:P,role:state.role,policy:state.elig}),browse:t=>{if(timer)togglePlay();state.idx=t.index;setWindow(t.start,t.end);document.querySelector('[data-reader-view="history"]').click();}});
 }).catch(()=>{readerLandmarkHost.innerHTML='<p class="reader-source-note"><a href="timeline.html">Explore the historical timeline</a></p>';});
+
+
+// v1.42: presentation changes consume the existing aggregates and source registry.
+const {mountReaderDesign}=await import('./reader-design.mjs');
+const readerDesign=await mountReaderDesign({readContext:()=>({source:SOURCE,keys:P,from:state.start,to:state.end,idx:state.idx,role:state.role,view:savedReaderView})});
+const designBaseRender=render;render=function(){designBaseRender();readerDesign.refresh()};
+const designBaseTrends=renderTrends;renderTrends=function(){designBaseTrends();readerDesign.refreshCharts()};
+const designBaseTaxonomy=renderTaxonomy;renderTaxonomy=function(){designBaseTaxonomy();readerDesign.refreshCharts()};
+readerDesign.refresh();
 
 if(savedView.view==='classes')await ensureClasses(state.elig);shell.inert=false;shell.setAttribute('aria-busy','false');loadStatus.hidden=true;document.body.dataset.atlasReady='true';
 }catch(error){showFailure(loadStatus,'This source’s data could not be loaded. No estimates have been substituted.',()=>location.reload());}
