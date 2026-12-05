@@ -1,0 +1,17 @@
+v1.42 — Reader design and chart context
+
+Compact three-way chapter navigation; smaller Jump to links; larger table text
+and rows with tabular numbers; Bottom 15 uses the existing precomputed values
+and their n ≥ 30 suppression. The existing ±2 pp tint scale is unchanged.
+
+Optional Show patch landmarks controls in History, Classes and Popularity use
+only the existing documented system registry. Native patch labels and source
+calendar labels remain distinct. Calendar lines are omitted for year-only
+records. No new documentary dates or shaded meta-era intervals are introduced.
+
+Events and Methods are removed from the main data-view tabs. The 2015 document
+pilot, source contract and detailed provenance remain available through the
+Sources & methodology footer. Existing saved Events views still work.
+
+All statistical JSON, source/dimension JSON, authored figures and four embedded
+JSON models retain their v1.41 bytes/values. No statistical analysis was rerun.
