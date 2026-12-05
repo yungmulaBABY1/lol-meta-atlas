@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Juggernaut Update (5.16)",
+    "source": "Champion.gg",
+    "href": "championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16"
+  },
+  {
+    "title": "Runes Reforged (7.22)",
+    "source": "Long history",
+    "href": "index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14"
+  },
+  {
+    "title": "Support reference group",
+    "source": "Long history",
+    "href": "index.html#sv=1&chapter=long&role=support&from=2017-01-14&to=2017-12-23&view=classes&elig=PR_GE_1&date=2017-01-14&settings=%7B%22level%22%3A%22subclass%22%2C%22groups%22%3A%5B%22Enchanter%22%5D%2C%22classDisplay%22%3A%22lines%22%2C%22classOverview%22%3Afalse%7D"
+  },
+  {
+    "title": "Win-rate buckets",
+    "source": "Long history",
+    "href": "index.html#sv=1&chapter=long&role=top&from=2015-02-21&to=2025-11-29&view=tables&elig=PR_GE_1&date=2025-11-29&settings=%7B%22unit%22%3A%22share%22%2C%22bucket%22%3A4%7D"
+  }
+]

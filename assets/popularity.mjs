@@ -1,0 +1,53 @@
+import {createLoader,showFailure,observeLoaded} from './load-data.mjs';
+import {INDEX} from './popularity-index.mjs';
+const POLICIES={PUBLISHED_COUNT_POOL:'Published count pool',PRIMARY_QC:'Align with win-rate QC',QC_N_GE_1000:'Win-rate QC · reported games ≥ 1,000',QC_N_GE_2500:'Win-rate QC · reported games ≥ 2,500'};
+const COLORS=['#e79b63','#b49aeb','#62b9dd','#6bbf9a','#e1c865','#eb869f','#8ca1d1','#bfaa90','#6fc1bf','#cc86cb','#e8adad','#acbd78','#caac73','#a9bcc9'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function selectedGroup(data,context){return data.groups[context.patch]?.[context.role]||null;}
+export function segments(data,context,label){
+  const parts=[];let current=[],previous=null;
+  for(let i=context.from;i<=context.to;i++){
+    const patch=context.keys[i],g=data.groups[patch]?.[context.role],cell=g?.[context.popularity.level]?.[label];
+    if(!g?.display_allowed||!cell||previous!==g.segment){if(current.length)parts.push(current);current=[];}
+    if(g?.display_allowed&&cell)current.push({index:i,patch,share:cell[1]});
+    previous=g?.segment??null;
+  }
+  if(current.length)parts.push(current);return parts;
+}
+export function selectedExport(data,context,savedView){
+  const p=context.popularity,g=selectedGroup(data,context);
+  const group=patch=>{const x=data.groups[patch]?.[context.role];return {patch,quality_state:x?.quality_state||'BLOCKED_MISSING',display_allowed:!!x?.display_allowed,denominator:x?.display_allowed?x.denominator:null,published_count_mass:x?.display_allowed?x.published_count_mass:null,retained_fraction:x?.display_allowed?x.retained_fraction:null,eligible_champions:x?.display_allowed?x.eligible_champions:null,mapping_coverage:x?.display_allowed?x.mapping_coverage:null,segment:x?.segment??null,commit:x?.commit??null,groups:p.groups.map(label=>{const cell=x?.display_allowed?x[p.level][label]:null;return {label,numerator:cell?.[0]??null,share:cell?.[1]??null,contributing_champions:cell?.[2]??null,singleton:cell?.[3]??null};})};};
+  return {source_lane:data.source,metric_type:data.metric_type,unit:'fraction of reported champion-role count mass in selected published role pool',role:context.role,role_definition_id:data.role_definition_id,policy:p.policy,level:p.level,mapping_id:data.mapping_id,mapping_sha256:g?.mapping_sha256??null,historical_kit_equivalence:'NOT_ESTABLISHED',observation:group(context.patch),history:context.keys.slice(context.from,context.to+1).map(group),view_state:savedView,population_qualification:'Pooled Platinum–Challenger, four-region intent; actual queues, windows, rank timing and regional weights remain qualified. Not all-match or global all-ranks share.'};
+}
+export function mountPopularity({host,read,change,savedView}){
+  const loader=createLoader(INDEX,globalThis.fetch,observeLoaded),cache=new Map();let ticket=0;
+  host.innerHTML=`<div class="popularity-panel"><h2>What was being played?</h2><p>Share of reported counts within the published role pool.</p><div class="pop-controls"><label>Popularity pool<select id="popPolicy">${Object.entries(POLICIES).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label><label>Grouping<select id="popLevel"><option value="class">Broad classes</option><option value="subclass">Subclasses</option></select></label></div><p class="pop-note">This pool is separate from the win-rate filter. Time and position follow the chapter controls above.</p><div id="popLoadStatus" role="status"></div><div id="popContent" hidden><div id="popDenominator" class="pop-denominator" aria-live="polite"></div><div id="popLabels" class="pop-labels" role="group" aria-label="Visible popularity groups"></div><div id="popChart" class="pop-chart"></div><p class="pop-note">Native patch slots use equal spacing. Lines stop at queue-context boundaries, sampling-transition holds and missing patch 7.5. These boundaries do not certify stable sampling.</p><div id="popTable" class="pop-table" role="region" aria-label="Selected popularity groups; scroll for all columns" tabindex="0"></div><details><summary>How to read these shares</summary><p>The denominator is the sum of reported champion-role appearances in the chosen published role pool. It is not unique independent matches, players or the complete ranked population. Count floors and WR-QC alignment each recompute that denominator; retained mass is shown above.</p><p>Broad classes and subclasses use one fixed reference label per champion. Modern labels are projected backward, without reconstructing historical kits. Contributor counts describe champions, not games or statistical precision. Singleton groups are marked. Observed zero mass differs from a missing source or a held slot.</p><p>The primary count pool retains reported counts even when the corresponding win-rate estimate has a QC flag. Population, sample inclusion, windows and regional weights remain qualified. <a href="methods.html">Sources and methods</a></p></details></div></div>`;
+  const find=id=>host.querySelector('#'+id),policy=find('popPolicy'),level=find('popLevel'),status=find('popLoadStatus'),content=find('popContent');
+  policy.onchange=()=>{change({...read().popularity,policy:policy.value});void render();};
+  level.onchange=()=>{const value=level.value;change({...read().popularity,level:value,groups:value==='class'?['Fighter','Mage','Tank']:['Juggernaut','Assassin','Enchanter']});void render();};
+  function paint(data,context){
+    const p=context.popularity,g=selectedGroup(data,context),number=n=>n.toLocaleString('en-US');
+    find('popDenominator').textContent=!g?.display_allowed?(g?.quality_state==='CONDITIONAL_SAMPLING_TRANSITION'?`Patch ${context.patch} · Sampling-transition hold. Count shares are withheld at this slot.`:`Patch ${context.patch} · No recovered source snapshot. Count shares remain missing.`):`${context.role.toUpperCase()} · patch ${context.patch} · ${number(g.denominator)} reported appearances in this pool; ${number(g.published_count_mass)} in the full published role pool · ${(100*g.retained_fraction).toFixed(1)}% of published mass retained · ${g.eligible_champions} champions · ${(100*g.mapping_coverage).toFixed(1)}% mapped`;
+    find('popLabels').replaceChildren();
+    data.labels[p.level].forEach(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(p.groups.includes(label)));b.onclick=()=>{const groups=p.groups.includes(label)?p.groups.filter(x=>x!==label):[...p.groups,label];if(!groups.length)return;change({...p,groups});void render();};find('popLabels').append(b);});
+    const W=Math.max(300,Math.min(850,host.clientWidth-28)),H=330,L=54,R=16,T=20,B=48,span=Math.max(1,context.to-context.from),x=i=>L+(i-context.from)*(W-L-R)/span,y=v=>H-B-v*(H-T-B);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reported count share histories for ${esc(context.role)}"><title>Reported count shares within the published ${esc(context.role)} pool</title>`;
+    for(let n=0;n<=1.001;n+=.2)svg+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="#37515f"/><text x="${L-8}" y="${y(n)+4}" text-anchor="end">${Math.round(n*100)}%</text>`;
+    for(let i=context.from;i<=context.to;i++){const v=data.groups[context.keys[i]]?.[context.role];if(!v?.display_allowed)svg+=`<rect x="${x(i)-4}" y="${T}" width="8" height="${H-B-T}" fill="#b5c1ce" opacity=".25"><title>${esc(context.keys[i])}: ${esc(v?.quality_state||'missing')}</title></rect>`;}
+    p.groups.forEach((label,j)=>{const color=COLORS[j%COLORS.length];for(const part of segments(data,context,label)){svg+=`<path d="${part.map((q,i)=>(i?'L':'M')+x(q.index)+','+y(q.share)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.4"/>`;for(const q of part)svg+=`<circle cx="${x(q.index)}" cy="${y(q.share)}" r="2.6" fill="${color}"><title>${esc(label)} · ${esc(q.patch)} · ${(100*q.share).toFixed(2)}%</title></circle>`;}});
+    svg+=`<line x1="${x(context.keys.indexOf(context.patch))}" x2="${x(context.keys.indexOf(context.patch))}" y1="${T}" y2="${H-B}" stroke="#d9e8ed" stroke-dasharray="3 5"/>`;
+    const ticks=[...new Set([context.from,Math.round((context.from+context.to)/2),context.to])];for(const i of ticks)svg+=`<text x="${x(i)}" y="${H-17}" text-anchor="middle">${esc(context.keys[i])}</text>`;
+    svg+='</svg>';find('popChart').innerHTML=svg;
+    const legend=document.createElement('div');legend.className='pop-legend';p.groups.forEach((label,j)=>{const s=document.createElement('span');s.style.color=COLORS[j%COLORS.length];s.textContent=label;legend.append(s);});find('popChart').append(legend);
+    find('popTable').innerHTML=!g?.display_allowed?'<p>Selected-slot values are unavailable. The history retains the surrounding observations.</p>':`<table><caption>${esc(context.role.toUpperCase())} · patch ${esc(context.patch)} · ${esc(POLICIES[p.policy])}</caption><thead><tr><th>Reference group</th><th>Pool share</th><th>Reported appearances</th><th>Champions</th></tr></thead><tbody>${p.groups.map(label=>{const c=g[p.level][label];return `<tr><th scope="row">${esc(label)}</th><td>${(100*c[1]).toFixed(2)}%</td><td>${number(c[0])}</td><td>${c[2]}${c[3]?' · singleton':''}</td></tr>`;}).join('')}</tbody></table>`;
+  }
+  async function render(){
+    const request=++ticket,context=read();if(context.view!=='popularity')return;
+    const p=context.popularity;policy.value=p.policy;level.value=p.level;content.hidden=true;status.hidden=false;status.textContent='Loading published count shares…';delete host.dataset.popularityReady;
+    try{let data=cache.get(p.policy);if(!data){data=await loader.load(p.policy);cache.set(p.policy,data);}if(request!==ticket||read().view!=='popularity')return;paint(data,read());status.hidden=true;content.hidden=false;host.dataset.popularityReady='true';}
+    catch(_){if(request!==ticket)return;showFailure(status,'The chosen popularity pool could not be loaded. No values have been substituted.',()=>void render());}
+  }
+  function download(){const context=read(),data=cache.get(context.popularity.policy);if(!data){showFailure(status,'Load the selected popularity pool before downloading.',()=>void render());return;}const value=selectedExport(data,context,savedView()),blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`NEW25_popularity_${context.patch}_${context.role}_${context.popularity.policy}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  window.addEventListener('resize',()=>{if(read().view==='popularity')void render();});
+  return {render,download,active:()=>read().view==='popularity'};
+}

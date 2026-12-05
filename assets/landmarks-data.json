@@ -1,0 +1,1074 @@
+{
+  "schema": "NEW25_READER_LANDMARKS_2",
+  "items": [
+    {
+      "id": "M_3_14",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2014 preseason systems",
+      "anchor": "2013-11-20",
+      "date_label": "Contemporary report day: 2013-11-20",
+      "patch_keys": [
+        "3.14"
+      ],
+      "description": "Vision trinkets, jungle changes and masteries.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT2013H2_09_EARLIEST",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20131121221918id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-314-notes",
+          "date": "",
+          "capture": ""
+        },
+        {
+          "id": "REPORT_3_14",
+          "label": "surrenderat20.net",
+          "url": "https://web.archive.org/web/20131123054115id_/http://www.surrenderat20.net:80/2013/11/314-patch-notes.html",
+          "date": "",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Trinkets & Preseason Systems (3.14)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_SR_ROLLOUT",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Updated Rift: staged queue rollout",
+      "anchor": "2014-11-12",
+      "date_label": "Report labels: 2014-11-12, 17 and 18; later bodies/captures retained",
+      "patch_keys": [],
+      "description": "The updated Summoner’s Rift, with queue-specific rollout reports.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_SR_BETA_EARLIEST",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20141115191733id_/http://na.leagueoflegends.com:80/en/news/game-updates/features/sr-open-beta-begins",
+          "date": "",
+          "capture": "2014-11-15"
+        },
+        {
+          "id": "ARCH_SR_ROLL_EARLIEST",
+          "label": "surrenderat20.net",
+          "url": "https://web.archive.org/web/20141118165507id_/http://www.surrenderat20.net/2014/11/red-post-collection-sr-open-beta-roll.html",
+          "date": "2014-11-17",
+          "capture": "2014-11-18"
+        },
+        {
+          "id": "ARCH_SR_LIVE_EARLIEST",
+          "label": "surrenderat20.net",
+          "url": "https://web.archive.org/web/20141121175628id_/http://www.surrenderat20.net:80/2014/11/red-post-collection-sr-open-beta-live.html",
+          "date": "2014-11-18",
+          "capture": "2014-11-21"
+        },
+        {
+          "id": "RIOT_SR_BETA_LATER",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20141230151151id_/http://na.leagueoflegends.com:80/en/news/game-updates/features/sr-open-beta-begins",
+          "date": "",
+          "capture": "2014-12-30"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Summoner’s Rift Update (2014)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_4_20",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2015 preseason systems",
+      "anchor": "2014-11-19",
+      "date_label": "Contemporary notes-report day: 2014-11-19",
+      "patch_keys": [
+        "4.20"
+      ],
+      "description": "Stat growth, Dragon rewards, Scuttler and jungle-item changes.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT2014_4_20_EARLIEST",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20141120030513id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-420-notes",
+          "date": "",
+          "capture": "2014-11-20"
+        },
+        {
+          "id": "REPORT_4_20_EARLIEST",
+          "label": "surrenderat20.net",
+          "url": "https://web.archive.org/web/20141122145900id_/http://www.surrenderat20.net:80/2014/11/patch-420-notes.html",
+          "date": "",
+          "capture": "2014-11-22"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Jungle & Smite Overhaul (4.20)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_5_16",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2015 juggernaut and defensive-item update",
+      "anchor": "2015-08-19",
+      "date_label": "First retained capture: 2015-08-19",
+      "patch_keys": [
+        "5.16"
+      ],
+      "description": "Coordinated juggernaut gameplay and defensive-item changes.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_2015_5_16_EARLIEST",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20150819205925id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-516-notes",
+          "date": "",
+          "capture": "2015-08-19"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Juggernaut Update (5.16)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_5_22",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2016 preseason: marksmen, items and masteries",
+      "anchor": "2015-11-11",
+      "date_label": "First retained capture: 2015-11-11",
+      "patch_keys": [
+        "5.22"
+      ],
+      "description": "Marksman changes, item revisions and keystone masteries.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_2015_5_22_EARLIEST",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20151111043538id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-522-notes",
+          "date": "",
+          "capture": "2015-11-11"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Marksman & Keystone Overhaul (5.22)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_6_9",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2016 midseason: mages and elemental drakes",
+      "anchor": "2016-05-07",
+      "date_label": "First retained capture: 2016-05-07",
+      "patch_keys": [
+        "6.9"
+      ],
+      "description": "Mage and item revisions alongside elemental drakes.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_6_9_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20160507202902id_/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-69-notes",
+          "date": "",
+          "capture": "2016-05-07"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Mage Update & Elemental Drakes (6.9)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_6_22",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2017 preseason: assassins, lethality and jungle plants",
+      "anchor": "2016-11-08",
+      "date_label": "First retained capture: 2016-11-08",
+      "patch_keys": [
+        "6.22"
+      ],
+      "description": "Assassin updates, lethality and jungle plants.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_6_22_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20161108204228id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-622-notes",
+          "date": "",
+          "capture": "2016-11-08"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Assassin Update (6.22)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_7_22",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Runes Reforged",
+      "anchor": "2017-11-06",
+      "date_label": "First retained capture: 2017-11-06",
+      "patch_keys": [
+        "7.22"
+      ],
+      "description": "Runes and masteries combined into a new system.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_7_22_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20171106205517id_/https://na.leagueoflegends.com/en/news/game-updates/patch/patch-722-notes",
+          "date": "",
+          "capture": "2017-11-06"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Runes Reforged (7.22)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_8_11",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2018 marksman, item and rune revision",
+      "anchor": "2018-05-30",
+      "date_label": "First retained capture: 2018-05-30",
+      "patch_keys": [
+        "8.11"
+      ],
+      "description": "Marksman base-stat, item and rune changes, including support for non-critical-strike builds.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_8_11_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20180530215902id_/https://na.leagueoflegends.com/en/news/game-updates/patch/patch-811-notes",
+          "date": "",
+          "capture": "2018-05-30"
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Marksman Item Overhaul (8.11)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_9_23",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Elemental Rift and Dragon Souls",
+      "anchor": "2019-11-19",
+      "date_label": "Source publication: 2019-11-19",
+      "patch_keys": [
+        "9.23"
+      ],
+      "description": "Elemental map changes and Dragon Soul rewards.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_9_23_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-9-23-notes/",
+          "date": "2019-11-19",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Elemental Rifts & Dragon Soul (9.23)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_10_23",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2021 preseason: mythic items and ability haste",
+      "anchor": "2020-11-10",
+      "date_label": "Source publication: 2020-11-10",
+      "patch_keys": [
+        "10.23"
+      ],
+      "description": "Mythic items are introduced, while cooldown reduction gives way to ability haste.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_10_23_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-10-23-notes/",
+          "date": "2020-11-10",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Mythic Items (10.23)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_12_10",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Champion durability update",
+      "anchor": "2022-05-24",
+      "date_label": "Source publication: 2022-05-24",
+      "patch_keys": [
+        "12.10"
+      ],
+      "description": "Broad durability increases with related healing, shielding and sustain adjustments.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_12_10_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-gb/news/game-updates/patch-12-10-notes/",
+          "date": "2022-05-24",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Durability Update (12.10)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V1_17_S_14_1",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "2024 season: mythic removal and Rift changes",
+      "anchor": "2024-01-09",
+      "date_label": "Source publication: 2024-01-09",
+      "patch_keys": [
+        "14.1"
+      ],
+      "description": "Mythic items are removed alongside Rift and objective changes, including Voidgrubs.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_14_1_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-14-1-notes/",
+          "date": "2024-01-09",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Documentary anchor only; gameplay activation remains unverified.",
+        "Selection is editorial, not inferred statistical significance."
+      ],
+      "display_title": "Voidgrubs, Map & No Mythics (14.1)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2015_JUGGERNAUT",
+      "kind": "account",
+      "domain": "professional",
+      "title": "2015 juggernaut accounts at Worlds",
+      "anchor": "2015-08-18",
+      "date_label": "Accounts dated 2015-08-18 to 2015-10-14",
+      "patch_keys": [],
+      "description": "Contemporary forecasts, tournament commentary and later recollection of juggernaut play. The sources also describe counterplay and other strategies.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "JUGG_PCG_ARCHIVE",
+          "label": "PC Gamer",
+          "url": "https://web.archive.org/web/20151016014442id_/http://www.pcgamer.com:80/lol-meta-2015/",
+          "date": "2015-10-14",
+          "capture": "2015-10-16"
+        },
+        {
+          "id": "JUGG_GAMESPOT_CURRENT",
+          "label": "GameSpot",
+          "url": "https://www.gamespot.com/articles/league-of-legends-patch-516-means-drastic-changes/1100-6429832/",
+          "date": "2015-08-18",
+          "capture": ""
+        },
+        {
+          "id": "RIOT_PRO_RETRO_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-balancing-for-pro-play/",
+          "date": "2020-08-20",
+          "capture": ""
+        },
+        {
+          "id": "JUGG_GOSU_CURRENT",
+          "label": "GosuGamers",
+          "url": "https://www.gosugamers.net/lol/features/38506-juggernauts-and-their-effect-on-worlds-ft-vander",
+          "date": "2015-09-26",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Purposive exposed pilot; not a census of metas.",
+        "Source-supported label does not establish dominance, exact boundaries or causation.",
+        "Additional contemporary publication metadata describes a forecast; exact original-year body not recovered. Observed-era naming remains provisional.",
+        "The contemporary overview describes multiple strategic styles; do not recast it as uniform juggernaut dominance.",
+        "A patch-preview expectation cannot certify the later era or its onset.",
+        "VandeR expects lane swaps and professional adaptation to reduce juggernaut strength. Preserve the forecast alongside later recollection."
+      ],
+      "display_title": "Juggernauts at Worlds (5.18)",
+      "evidentiary_subtitle": "Professional meta accounts · not evidence of solo-queue dominance.",
+      "record_kind": "named_meta_account",
+      "statistical_era_start": null,
+      "statistical_era_end": null,
+      "competition_patch_context": [
+        "5.18"
+      ]
+    },
+    {
+      "id": "ERA_2016_TANK_TOP",
+      "kind": "account",
+      "domain": "solo_queue",
+      "title": "2016 tank-build top-lane accounts",
+      "anchor": "2016-03-26",
+      "date_label": "Accounts dated 2016-03-26 to 2016-05-05",
+      "patch_keys": [],
+      "description": "Contemporary commentary and a ranked participant thread discuss tank-oriented top-lane play. Builds, proficiency and alternative interpretations remain distinct.",
+      "status": "SOURCE_SUPPORTED_LABEL",
+      "sources": [
+        {
+          "id": "TANK_NERFPLZ_MARCH_ARCHIVE",
+          "label": "Nerfplz",
+          "url": "https://web.archive.org/web/20160330093100id_/http://www.nerfplz.com:80/2016/03/2016-champion-tier-list-solo-queue_26.html",
+          "date": "2016-03-26",
+          "capture": "2016-03-30"
+        },
+        {
+          "id": "TANK_NERFPLZ_ARCHIVE",
+          "label": "Nerfplz",
+          "url": "https://web.archive.org/web/20160412014757id_/http://www.nerfplz.com:80/2016/04/fotm-report-tank-ekko-top.html",
+          "date": "2016-04-09",
+          "capture": "2016-04-12"
+        },
+        {
+          "id": "TANK_MOBAFIRE_ARCHIVE",
+          "label": "MOBAFire",
+          "url": "https://web.archive.org/web/20160508200938id_/http://www.mobafire.com:80/league-of-legends/forum/general/is-riven-out-of-meta-right-now-39178",
+          "date": "2016-05-05",
+          "capture": "2016-05-08"
+        },
+        {
+          "id": "TANK_DIGNITAS_RETRO",
+          "label": "Dignitas",
+          "url": "https://dignitas.gg/articles/the-rise-and-fall-of-tank-ekko",
+          "date": "2017-03-20",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Purposive exposed pilot; not a census of metas.",
+        "Source-supported label does not establish dominance, exact boundaries or causation.",
+        "Qualified discourse label supported by Nerfplz and a distinct participant thread with contemporary archive captures. This supports attested language, not representativeness or measured tank dominance.",
+        "Replies emphasize proficiency, itemization and disagreement. One thread remains one lineage regardless of reply count.",
+        "Tank builds do not define taxonomy; onset and endpoint remain unresolved.",
+        "Tank-item builds are not a historical class-membership table.",
+        "Two articles from one author/publisher do not satisfy two independent lineages.",
+        "Replies qualify the opening concern with player proficiency, build options and disagreement. These are participant views, not performance findings."
+      ],
+      "display_title": "Tank Top (2016)",
+      "evidentiary_subtitle": "Dated solo-queue commentary · no verified era start or end.",
+      "record_kind": "named_meta_account",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2017_ARDENT_WORLDS",
+      "kind": "account",
+      "domain": "professional",
+      "title": "Ardent Censer at Worlds 2017",
+      "anchor": "2017-10-10",
+      "date_label": "Accounts dated 2017-10-10 to 2017-10-23",
+      "patch_keys": [],
+      "description": "Editorial accounts describe Ardent Censer itemization at Worlds, alongside adaptation and counterstrategies.",
+      "status": "SOURCE_SUPPORTED_LABEL",
+      "sources": [
+        {
+          "id": "ARDENT_INVEN_CURRENT",
+          "label": "Inven Global",
+          "url": "https://www.invenglobal.com/articles/3141/the-new-no-fun-meta-janna-with-ardent-censer-is-making-worlds-boring",
+          "date": "2017-10-10",
+          "capture": ""
+        },
+        {
+          "id": "ARDENT_GAMEHAUS_CURRENT",
+          "label": "The Game Haus",
+          "url": "https://thegamehaus.com/esports/ardent-wonderland-2017-worlds/2017/10/23/",
+          "date": "2017-10-23",
+          "capture": ""
+        },
+        {
+          "id": "RIOT_PRO_RETRO_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-balancing-for-pro-play/",
+          "date": "2020-08-20",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Purposive exposed pilot; not a census of metas.",
+        "Source-supported label does not establish dominance, exact boundaries or causation.",
+        "Historical articles are currently served vintages with contemporary publication metadata, not byte-authenticated 2017 captures. This supports a qualified discourse label only.",
+        "The account also describes counterstrategies and ongoing adaptation.",
+        "Contemporaneity is inferred from publication/modified metadata. Exact 2017 body wording was not recovered from the bounded archive queries.",
+        "A later live-patch change does not define the endpoint of an era on a fixed tournament patch."
+      ],
+      "display_title": "Ardent Censer — Worlds (7.18)",
+      "evidentiary_subtitle": "Professional meta accounts · not evidence of solo-queue dominance.",
+      "record_kind": "named_meta_account",
+      "statistical_era_start": null,
+      "statistical_era_end": null,
+      "competition_patch_context": [
+        "7.18"
+      ]
+    },
+    {
+      "id": "ERA_2017_ARDENT_EARLY",
+      "kind": "account",
+      "domain": "unknown",
+      "title": "Ardent before Worlds: mixed-source accounts",
+      "anchor": "2017-08-15",
+      "date_label": "Accounts dated 2017-08-15 to 2017-09-28",
+      "patch_keys": [],
+      "description": "Earlier accounts mix professional examples, high-Elo play and a participant’s Korean solo-queue experience.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "ARDENT_AUGUST_CURRENT",
+          "label": "The Game Haus",
+          "url": "https://thegamehaus.com/league-of-legends/league-of-censership/2017/08/15/",
+          "date": "2017-08-15",
+          "capture": ""
+        },
+        {
+          "id": "RIOT_7_19_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20170929081904id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-719-notes",
+          "date": "",
+          "capture": "2017-09-29"
+        },
+        {
+          "id": "ARDENT_NERF_FOTM_ARCHIVE",
+          "label": "Nerfplz",
+          "url": "https://web.archive.org/web/20170903132705id_/http://www.nerfplz.com:80/2017/09/fotm-ranked-solo-queue-tier-list-high.html",
+          "date": "2017-09-01",
+          "capture": "2017-09-03"
+        },
+        {
+          "id": "ARDENT_G2_ARCHIVE",
+          "label": "Inven Global",
+          "url": "https://web.archive.org/web/20170930215357id_/https://www.invenglobal.com/articles/2976/moment-of-truth-g2-visits-korea-for-boot-camp-we-want-to-show-the-real-g2-at-worlds",
+          "date": "2017-09-28",
+          "capture": "2017-09-30"
+        }
+      ],
+      "qualifications": [
+        "Purposive exposed pilot; not a census of metas.",
+        "Source-supported label does not establish dominance, exact boundaries or causation.",
+        "Two original-year archived accounts strengthen wording and date evidence without defining one population. The mixed-scope era stays provisional.",
+        "The G2 page presents Sep28 local; publication is Sep29 UTC. dateCreated is not publication or first adoption.",
+        "The new G2 archive does not authenticate separate October Inven/GameHaus bodies.",
+        "Do not infer global all-ranks solo queue from mixed public-play and professional discussion.",
+        "Mixed pro/high-Elo commentary cannot be relabelled as all-ranks solo queue.",
+        "A professional player describing solo queue supplies participant evidence, not professional-match or server-wide performance data."
+      ],
+      "display_title": "Ardent Censer — Early Accounts (2017)",
+      "evidentiary_subtitle": "Qualified mixed-scope account · no verified solo-queue dominance or era interval.",
+      "record_kind": "named_meta_account",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V138_11_4",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Jungle XP & Gold Nerf (11.4)",
+      "display_title": "Jungle XP & Gold Nerf (11.4)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "anchor": "2021-02-17",
+      "browse_year": "2021",
+      "documentary_anchor_date": "2021-02-17",
+      "date_label": "Source publication: 2021-02-17",
+      "patch_keys": [
+        "11.4"
+      ],
+      "description": "Riot reduces rewards from several jungle camps, aiming to reduce junglers’ early resource advantage.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_11_4_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-11-4-notes/",
+          "date": "2021-02-17",
+          "capture": ""
+        },
+        {
+          "id": "RIOT_11_10_CURRENT",
+          "label": "Riot Games · 11.10 follow-up context",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-11-10-notes/",
+          "date": "2021-05-11",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "The notes document changed rewards and intent, not a measured switch to early-gank champions. Catch-up-system changes belong to a separate 11.10 document.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V138_13_10",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Midseason ADC & Support Items (13.10)",
+      "display_title": "Midseason ADC & Support Items (13.10)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "anchor": "2023-05-16",
+      "browse_year": "2023",
+      "documentary_anchor_date": "2023-05-16",
+      "date_label": "Source publication: 2023-05-16",
+      "patch_keys": [
+        "13.10"
+      ],
+      "description": "Riot revises marksman and support itemization, selected assassin items and early-game systems.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_13_10_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-13-10-notes/",
+          "date": "2023-05-16",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Publication is May 16, 2023. The currently served notes also retain a 24-hour rollout-delay notice; publication is not gameplay activation.",
+        "The title highlights ADC/support changes without implying the patch affected only those roles.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V138_25_S1_1",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Noxian Rift & Atakhan (25.S1.1)",
+      "display_title": "Noxian Rift & Atakhan (25.S1.1)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "anchor": "2025-01-07",
+      "browse_year": "2025",
+      "documentary_anchor_date": "2025-01-07",
+      "date_label": "Source publication: 2025-01-07",
+      "patch_keys": [
+        "25.S1.1"
+      ],
+      "description": "A Noxian-themed Rift introduces Atakhan and Feats of Strength alongside other live-game changes.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_25_S1_1_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-s1-1-notes/",
+          "date": "2025-01-07",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Fearless Draft is a separate professional-format record, not a solo-queue mechanic.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V138_25_05",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Anti-Lane-Swap Update (25.05)",
+      "display_title": "Anti-Lane-Swap Update (25.05)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "anchor": "2025-03-04",
+      "browse_year": "2025",
+      "documentary_anchor_date": "2025-03-04",
+      "date_label": "Source publication: 2025-03-04",
+      "patch_keys": [
+        "25.05"
+      ],
+      "description": "Riot adds early top/mid-lane penalties aimed at discouraging professional lane swaps.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_25_05_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-05-notes/",
+          "date": "2025-03-04",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "This is a live-game rule with a stated professional-play objective, not evidence of a measured solo-queue meta.",
+        "Raw Riot patch notation 25.05 is retained; no conversion to statistical source patch labels is inferred.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "PRO_FORMAT_2025_FEARLESS",
+      "kind": "format",
+      "domain": "professional",
+      "title": "Fearless Draft (2025, pro format)",
+      "display_title": "Fearless Draft (2025, pro format)",
+      "evidentiary_subtitle": "Riot pro-format announcement · separate from solo queue and live balance.",
+      "anchor": "2025-01-07",
+      "browse_year": "2025",
+      "documentary_anchor_date": "2025-01-07",
+      "date_label": "Source publication: 2025-01-07",
+      "patch_keys": [
+        "25.S1.1"
+      ],
+      "description": "Riot announces a series-level champion-reuse restriction for tier-one professional leagues’ first split.",
+      "status": "DOCUMENTED_FORMAT",
+      "sources": [
+        {
+          "id": "RIOT_25_S1_1_CURRENT",
+          "label": "Riot Games",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-s1-1-notes/",
+          "date": "2025-01-07",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Announcement date is not each league’s verified implementation date.",
+        "This does not query a professional match corpus or execute NEW-24.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "professional_format_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2018_BRUISER_MAGE_BOT",
+      "kind": "account",
+      "domain": "unknown",
+      "title": "Bruiser / Mage Bot (8.11 anchor)",
+      "display_title": "Bruiser / Mage Bot (8.11 anchor)",
+      "evidentiary_subtitle": "Qualified mixed-scope account · no verified solo-queue dominance or era interval.",
+      "anchor": "2018-07-12",
+      "browse_year": "2018",
+      "documentary_anchor_date": "2018-07-12",
+      "date_label": "Source publication: 2018-07-12",
+      "patch_keys": [
+        "8.11"
+      ],
+      "description": "A Riot designer describes mages, bruisers and divers appearing in the bot carry role after 8.11, with later balancing follow-up.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "RIOT_BOT_2018_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20190718160542id_/https://nexus.leagueoflegends.com/en-us/2018/07/battle-royale-and-bot-lane/",
+          "date": "2018-07-12",
+          "capture": "2019-07-18"
+        }
+      ],
+      "qualifications": [
+        "One producer account; exact queues/ranks and statistical dominance are not certified.",
+        "The article carries a July 12, 2018 publication time in a July 2019 archive capture. Capture does not authenticate an original-day 2018 byte version.",
+        "8.11 is a documentary reference, not a measured era onset. Scuttler changes at 8.10 are a separate candidate.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "named_meta_account",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V138_CINDER_5_5",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Cinderhulk Introduction (5.5)",
+      "display_title": "Cinderhulk Introduction (5.5)",
+      "evidentiary_subtitle": "Source-documented system change · documentary anchor, not a measured era.",
+      "anchor": "2015",
+      "browse_year": "2015",
+      "documentary_anchor_date": null,
+      "date_label": "Publication day unresolved; archive capture retained separately",
+      "patch_keys": [
+        "5.5"
+      ],
+      "description": "Riot introduces Cinderhulk as a tank-jungle enchantment with bonus-health scaling.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_2015_5_5_YEAR_END",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20151220134736id_/http://na.leagueoflegends.com:80/en/news/game-updates/patch/patch-55-notes",
+          "date": "",
+          "capture": "2015-12-20"
+        }
+      ],
+      "qualifications": [
+        "The primary body verifies the item change, not Smite Top adoption, prevalence or exact onset.",
+        "No publication day was recovered. The December 2015 capture is retained as provenance and is not plotted as the gameplay or publication date.",
+        "Documentary patch anchor is not a verified statistical start/end boundary."
+      ],
+      "record_kind": "system_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2012_CLEAVERS",
+      "kind": "account",
+      "domain": "unknown",
+      "title": "League of Cleavers (2012)",
+      "display_title": "League of Cleavers (2012)",
+      "evidentiary_subtitle": "Player account of ranked 3v3 · no solo-queue dominance or verified era interval.",
+      "anchor": "2012-12-09",
+      "documentary_anchor_date": "2012-12-09",
+      "browse_year": "2012",
+      "date_basis": "ACCOUNT_PUBLICATION_LABEL",
+      "date_label": "Blog publication label: 2012-12-09 · first-person ranked 3v3 account",
+      "patch_keys": [],
+      "description": "A player uses the Cleavers name while describing multiple Black Cleavers in ranked threes.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "COMMUNITY_CLEAVERS_20121209",
+          "label": "twohp2few",
+          "url": "https://twohp2few.wordpress.com/2012/12/09/welcome-to-the-leauge-of-cleavers/",
+          "date": "2012-12-09",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "The source explicitly describes ranked threes. It is not a Summoner’s Rift solo-queue sample.",
+        "The source title spells Leauge; the display title normalizes the spelling.",
+        "V1.0.0.152 is retained as a proposed patch association, not verified by this blog alone.",
+        "No primary patch body for the proposed Cleavers rework/nerf sequence was recovered in this bounded pass.",
+        "This is a current page bearing a historical publication label; an original-day capture was not recovered."
+      ],
+      "record_kind": "named_meta_account",
+      "population_detail": "Ranked 3v3 first-person account; incompatible with the ranked source chapters",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2014_WEEDWICK",
+      "kind": "account",
+      "domain": "unknown",
+      "title": "Weedwick (4.20 guide)",
+      "display_title": "Weedwick (4.20 guide)",
+      "evidentiary_subtitle": "Historical guide update label · Riot’s later Smite correction is separate context.",
+      "anchor": "2014-11-27",
+      "documentary_anchor_date": "2014-11-27",
+      "browse_year": "2014",
+      "date_basis": "SOURCE_REPORTED_GUIDE_UPDATE_LABEL",
+      "date_label": "Site-reported guide update: 2014-11-27 · not a publication or era-start certificate",
+      "patch_keys": [
+        "4.20"
+      ],
+      "description": "MOBAFire lists Jarkol’s weedwick (4.20) guide with a November 2014 update label; its current guide excerpt includes Smite and Flash.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "MOBAFIRE_WEEDWICK_EXTRACT",
+          "label": "MOBAFire · Jarkol",
+          "url": "https://www.mobafire.com/league-of-legends/build/weedwick-4-20-404403",
+          "date": "",
+          "capture": ""
+        },
+        {
+          "id": "RIOT_4_21_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20141210130212id_/http://na.leagueoflegends.com/en/news/game-updates/patch/patch-421-notes",
+          "date": "",
+          "capture": "20141210130212"
+        }
+      ],
+      "qualifications": [
+        "The date comes from the current guide listing’s update label; the guide page itself supplied no publication day.",
+        "Direct HTML retrieval failed. The guide and listing were inspected through search-service text, not frozen origin HTML.",
+        "No contemporaneous capture of this guide was recovered. The label’s origin or first use is not established.",
+        "Riot’s separately archived 4.21 notes change Challenging Smite’s on-hit damage into damage over time and explicitly refer to Warwick.",
+        "The guide name does not measure prevalence, win rate, queue/rank scope or a statistical era."
+      ],
+      "record_kind": "named_meta_account",
+      "population_detail": "Community jungle-guide label; queue, rank, region and historical body version unresolved",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "ERA_2015_SMITE_TOP",
+      "kind": "account",
+      "domain": "unknown",
+      "title": "Cinderhulk / Smite Top (2015)",
+      "display_title": "Cinderhulk / Smite Top (2015)",
+      "evidentiary_subtitle": "Dated strategy accounts · item introduction and adoption are separate records.",
+      "anchor": "2015-04-21",
+      "documentary_anchor_date": "2015-04-21",
+      "browse_year": "2015",
+      "date_basis": "ACCOUNT_PUBLICATION_LABEL",
+      "date_label": "Dignitas publication label: 2015-04-21 · follow-up account 2015-05-04",
+      "patch_keys": [],
+      "description": "Dignitas guides describe top laners replacing Flash with Smite to combine Cinderhulk access, dueling and objective control.",
+      "status": "PROVISIONAL",
+      "sources": [
+        {
+          "id": "DIGNITAS_SMITE_TOP_20150421",
+          "label": "Dignitas",
+          "url": "https://dignitas.gg/articles/top-lane-smite-double-jungle-new-meta",
+          "date": "2015-04-21",
+          "capture": ""
+        },
+        {
+          "id": "DIGNITAS_SMITE_TOP_20150504",
+          "label": "Dignitas",
+          "url": "https://dignitas.gg/articles/blogs/League-of-Legends/7146/smite-top-lane-beating-the-meta",
+          "date": "2015-05-04",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "These accounts discuss mixed solo-queue and professional examples without a defined server/rank sampling frame.",
+        "The separate 5.5 anchor documents Cinderhulk’s introduction, not the start of Smite Top adoption.",
+        "Two articles from one publisher are not two independent match datasets.",
+        "Current articles carry 2015 publication labels and later modification metadata; original-day bytes are not authenticated.",
+        "The accounts do not establish the first adoption date, prevalence, duration or which historical patch sample measures the strategy."
+      ],
+      "record_kind": "named_meta_account",
+      "population_detail": "Mixed solo-queue/pro strategy commentary; no comparable ranked cohort",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    },
+    {
+      "id": "M_V140_SCUTTLER_8_10",
+      "kind": "system",
+      "domain": "all_gameplay",
+      "title": "Scuttler & Jungle XP (8.10)",
+      "display_title": "Scuttler & Jungle XP (8.10)",
+      "evidentiary_subtitle": "Primary system text verified · calendar anchor is the contemporary reprint label.",
+      "anchor": "2018-05-15",
+      "documentary_anchor_date": "2018-05-15",
+      "browse_year": "2018",
+      "date_basis": "CONTEMPORARY_REPRINT_DATE_LABEL",
+      "date_label": "Contemporary notes-reprint label: 2018-05-15 · primary Riot body captured 2019-08-21",
+      "patch_keys": [
+        "8.10"
+      ],
+      "description": "Riot’s 8.10 notes shift early jungle experience toward Rift Scuttler and revise its spawn rules.",
+      "status": "DOCUMENTED_CHANGE",
+      "sources": [
+        {
+          "id": "RIOT_8_10_ARCHIVE",
+          "label": "Riot Games",
+          "url": "https://web.archive.org/web/20190821061216id_/https://na.leagueoflegends.com/en/news/game-updates/patch/patch-810-notes",
+          "date": "",
+          "capture": "20190821061216"
+        },
+        {
+          "id": "REPORT_8_10_CURRENT",
+          "label": "Surrender at 20",
+          "url": "https://www.surrenderat20.net/2018/05/patch-810-notes.html",
+          "date": "",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "The Riot archive supplies primary system text but no recovered publication day; the May 15 anchor comes from the notes reprint.",
+        "The 2019 archive capture is not gameplay activation or an original-day 2018 byte certificate.",
+        "This 8.10 jungle change stays separate from 8.11 marksman changes and the later bot-lane account.",
+        "No measured patch effect or statistical era boundary is inferred."
+      ],
+      "record_kind": "system_change",
+      "population_detail": "Gameplay system document; no match sample",
+      "statistical_era_start": null,
+      "statistical_era_end": null
+    }
+  ],
+  "selection": "Inherited records plus user-proposed documentary anchors; no statistical-outcome selection. Undated patch records are not assigned fabricated calendar dates.",
+  "source_update": "NEW25_v1.40 documentary follow-up"
+}
