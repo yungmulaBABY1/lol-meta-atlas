@@ -36,8 +36,8 @@
     },
     {
       "path": "README.txt",
-      "bytes": 2139,
-      "sha256": "c934aee719fcd9e11e787b90adf172070b247c34bdf0ebab039e57118ec08b80"
+      "bytes": 2127,
+      "sha256": "22d7da7aa59901bcfc6145b211a9f6b476ccf0696d0685435feedeadad42801f"
     },
     {
       "path": "TAXONOMY_ATTRIBUTION.txt",
@@ -76,8 +76,8 @@
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 75930,
-      "sha256": "a34128f6bdeb6fa30964e6317e99dd7144badea7b26accea36570f88ac7b343f"
+      "bytes": 75927,
+      "sha256": "3849c183e6a5428c6528c468e750bf11954599ba6ef586ca777ea1e77cfb05a2"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -361,8 +361,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 13382,
-      "sha256": "ed50d1e60edca06eff61fd032e7572f7c72b02d614c08646c738e893fe32bea8"
+      "bytes": 13448,
+      "sha256": "471247a2c757326b3be31f412b6c0e68f008c2fc21bb68ba18c0a6110e11986f"
     },
     {
       "path": "assets/threshold-index.mjs",

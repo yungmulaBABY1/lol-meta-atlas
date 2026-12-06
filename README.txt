@@ -16,7 +16,7 @@ earlier records; that does not extend the statistical panels back to 2010.
 v1.43 marks the four detected long-history source breaks on every chart,
 corrects the audit page, and tightens tables, chart heights and landmark labels;
 see CHANGELOG.txt. Check break and audit safeguards with:
-  node --test tests/source-breaks.test.mjs
+  node --test tests/*.test.mjs
 
 v1.42 adds larger tables, Bottom 15 from the existing saved summaries, compact
 chapter navigation and optional documentary landmarks on charts. Long-history
