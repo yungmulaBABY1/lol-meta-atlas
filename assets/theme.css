@@ -33,7 +33,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .atlas-reader .reader-view .twocol{grid-template-columns:minmax(0,1fr);gap:4px}.atlas-reader .panel{background:var(--panel);border-color:var(--line);border-radius:10px;margin-bottom:22px}
 .atlas-reader .panel-head{padding:20px 22px 14px}.atlas-reader .panel-head h2{font-size:1.25rem}
 .atlas-reader .data-table{font-size:1.125rem;min-width:710px;font-variant-numeric:tabular-nums lining-nums}
-.atlas-reader .data-table th,.atlas-reader .data-table td{padding:17px 20px;min-height:58px}
+.atlas-reader .data-table th,.atlas-reader .data-table td{padding:7px 16px;min-height:0;line-height:1.25}
 .atlas-reader .data-table td:not(:first-child){font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.02em}
 .atlas-reader .data-table th:first-child,.atlas-reader .data-table td:first-child{min-width:165px;font-size:1rem;background:#102234}
 .atlas-reader .data-table thead th{background:#162e43;padding:13px 20px}
@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .chart-landmark:focus-visible{outline:none}.chart-landmark:focus-visible line,.chart-landmark:hover line{stroke:#fff0b9;stroke-width:2;opacity:1}
 .popularity-panel{background:var(--panel);border-color:var(--line);border-radius:10px}.pop-table th,.pop-table td{padding:16px;font-variant-numeric:tabular-nums}
 .atlas-reader #eraNavigator{margin:14px 0}.atlas-reader .era-nav>summary{font-size:1rem}
-@media(min-width:1450px){.atlas-reader .reader-view .twocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.atlas-reader .data-table th,.atlas-reader .data-table td{padding:17px 13px}.atlas-reader .data-table{min-width:650px}}
+@media(min-width:1450px){.atlas-reader .reader-view .twocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.atlas-reader .data-table th,.atlas-reader .data-table td{padding:7px 12px}.atlas-reader .data-table{min-width:650px}}
 @media(max-width:1050px){.atlas-reader .reader-controls{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "filters" "heading" "time" "note";gap:8px}.atlas-reader .reader-controls>.toolbar{justify-content:space-between}.atlas-reader .reader-controls .toolbar>.control{flex:1}.atlas-reader .reader-controls .toolbar select{max-width:none;width:100%}.atlas-reader .reader-heading{justify-content:space-between}}
 @media(max-width:650px){
   .shell{padding:0 14px}.atlas-reader header{padding:14px 0 12px}.atlas-reader .eyebrow{display:none}.atlas-reader h1{font-size:2rem;margin-top:2px}.atlas-reader .deck{font-size:1rem;line-height:1.5}
@@ -81,7 +81,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .atlas-reader .reader-controls .reader-note{font-size:.875rem;line-height:1.4}.atlas-reader .reader-heading .selected-date{font-size:1rem}
   .atlas-reader .reader-overview{margin:6px 0 12px}.atlas-reader .reader-view>.section-heading{margin:14px 0 10px;display:block}.atlas-reader .section-heading h2{font-size:1.2rem}
   .atlas-reader .panel-head{padding:14px 14px 10px;gap:8px}.atlas-reader .panel-head h2{font-size:1.15rem}.atlas-reader .panel-head .caption{margin:3px 0}.atlas-reader .data-table{font-size:1.125rem;min-width:710px}
-  .atlas-reader .data-table th,.atlas-reader .data-table td{padding:17px 16px}.atlas-reader .data-table th:first-child,.atlas-reader .data-table td:first-child{min-width:150px}
+  .atlas-reader .data-table th,.atlas-reader .data-table td{padding:11px 12px}.atlas-reader .data-table th:first-child,.atlas-reader .data-table td:first-child{min-width:150px}
   .atlas-reader .note{padding:12px 14px}.atlas-reader .phone-table-hint{display:block;font-size:.875rem}.landmark-controls{gap:4px 12px}.landmark-links a{min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* v1.43 — presentation only */
+/* Keep the unhydrated legacy layout from flashing; the load-status card stays visible outside .shell. */
+.shell[aria-busy="true"]{visibility:hidden}
+/* Bucket bars leave room for right-aligned numbers. */
+.atlas-reader .bucket-bar{max-width:72%}
+/* Source breaks (long history): neutral band, distinct from held-date hatching and documentary landmarks. */
+.source-break rect{fill:#9fb3c1;fill-opacity:.16;stroke:#b8c9d4;stroke-opacity:.6;stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.source-break text{fill:#c9d8e2;font-size:12px;font-weight:650;pointer-events:none;paint-order:stroke;stroke:#0d1b28;stroke-width:3px}
+.source-break:hover rect,.source-break:focus-visible rect{fill-opacity:.3;stroke-opacity:1}
+.source-soft-mark{stroke:#9fb3c1;stroke-width:1;stroke-dasharray:1 5;opacity:.65;vector-effect:non-scaling-stroke}
+.source-break-key{font-size:.875rem;color:#b9ccd8;margin:4px 0 12px;max-width:110ch}
+.source-break-swatch{display:inline-block;vertical-align:-2px;margin-right:8px;width:14px;height:14px;border:1px dashed #b8c9d4;background:#9fb3c129;border-radius:2px}
+/* Landmarks dated by archive capture use a finer dotted line; labels are patch numbers only. */
+.chart-landmark.capture-dated line{stroke-dasharray:1 4}
+.landmark-badge{display:inline-block;font-size:.8rem;line-height:1.3;padding:4px 9px;border:1px solid #9c8351;border-radius:14px;color:#edcb85;background:#1d2a2e;max-width:40ch}
+.cmp-diagnostic{border-left:3px solid #9fb3c1;padding-left:10px}
+.catalog-landmark-toggle{display:flex;align-items:center;gap:8px;flex-direction:row!important}
+.doc-badge.landmark{border-color:#9c8351;color:#edcb85}
+
