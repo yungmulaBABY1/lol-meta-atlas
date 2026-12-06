@@ -29,6 +29,7 @@
     if (!s.groups.length) s.groups = defaults.state.groups.filter(g => labels.includes(g));
     if (!s.groups.length) s.groups = labels.slice(0, 1);
     s.classDisplay = member(s.classDisplay, ['lines','heatmap'], 'lines');
+    s.lines = member(s.lines, ['all', ...schema.roles], 'all');
     s.classOverview = s.classOverview === true;
     s.cell = s.cell && schema.roles.includes(s.cell.role) && s.groups.includes(s.cell.label)
       ? {role:s.cell.role, label:s.cell.label} : null;
@@ -75,7 +76,7 @@
       }
     }
     // Explicit field selection prevents arbitrary URL objects from changing application state.
-    for (const field of ['unit','mode','tail','bucket','level','groups','classDisplay','classOverview','cell','popularity']) {
+    for (const field of ['unit','mode','tail','bucket','level','groups','classDisplay','classOverview','cell','popularity','lines']) {
       if (Object.prototype.hasOwnProperty.call(settings,field)) state[field] = settings[field];
     }
     const result = normalize({state,view:p.get('view'),documentary:settings.documentary},schema,defaults);
@@ -87,7 +88,7 @@
     return {version:1,chapter:schema.chapter,observation:schema.keys[s.idx],
       from:schema.keys[s.start],to:schema.keys[s.end],role:s.role,eligibility:s.elig,view:v.view,
       settings:{unit:s.unit,mode:s.mode,tail:s.tail,bucket:s.bucket,level:s.level,groups:s.groups,
-        classDisplay:s.classDisplay,classOverview:s.classOverview,cell:s.cell,documentary:v.documentary,...(schema.popularity?{popularity:s.popularity}:{})}};
+        classDisplay:s.classDisplay,classOverview:s.classOverview,cell:s.cell,lines:s.lines,documentary:v.documentary,...(schema.popularity?{popularity:s.popularity}:{})}};
   }
 
   function encode(input, schema, defaults) {
