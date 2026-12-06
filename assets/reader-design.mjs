@@ -84,8 +84,10 @@ export async function mountReaderDesign({readContext}) {
   const quick = header.querySelector('.quick-starts');
   if (quick) {
     quick.className = 'atlas-jumps'; quick.setAttribute('aria-label', 'Jump to a landmark');
-    quick.innerHTML = '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14">7.22 Runes</a><a href="index.html?landmark=M_V1_17_S_12_10#sv=1&chapter=long&role=top&from=2022-01-12&to=2022-12-17&view=history&elig=PR_GE_1&date=2022-05-26">12.10 Durability</a>';
-    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.42.2'); link.href = url.pathname + url.search + url.hash; }
+    quick.innerHTML = source === 'championgg'
+      ? '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="championgg.html?landmark=M_V1_17_S_5_22#sv=1&chapter=championgg&role=bottom&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.22">5.22 Marksmen</a><a href="championgg.html?landmark=M_V1_17_S_6_9#sv=1&chapter=championgg&role=middle&from=6.2&to=6.21&view=history&elig=QC_N_GE_1000&patch=6.9">6.9 Mages</a><a href="championgg.html?landmark=M_V1_17_S_6_22#sv=1&chapter=championgg&role=middle&from=6.19&to=6.24&view=history&elig=QC_N_GE_1000&patch=6.22">6.22 Assassins</a>'
+      : '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14">7.22 Runes</a><a href="index.html?landmark=M_V1_17_S_12_10#sv=1&chapter=long&role=top&from=2022-01-12&to=2022-12-17&view=history&elig=PR_GE_1&date=2022-05-26">12.10 Durability</a>';
+    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.43'); link.href = url.pathname + url.search + url.hash; }
     sources.after(quick); quick.after(scope);
   }
   // All chart guides use the same setting; preserve it in the URL query without
@@ -127,7 +129,7 @@ export async function mountReaderDesign({readContext}) {
         : !landmarks.length ? 'Loading documentary landmarks…'
         : !visible.length ? 'No reviewed system landmarks have a supported coordinate in this source window. This does not mean no gameplay changes occurred.'
         : source === 'long'
-          ? 'Lines mark documentary source dates, including archive captures; they are not verified gameplay dates or causal tests. Heatmap positions interpolate between observation slots.'
+          ? 'Labels show patch numbers. Finely dotted lines are dated by an archive capture rather than a publication date; hover for the date basis. None are verified gameplay dates or causal tests. Heatmap positions interpolate between observation slots.'
           : 'Lines mark exact source patch labels. They do not certify gameplay activation, define era intervals or test effects.';
       if (enabled) for (const item of visible) {
         const a = document.createElement('a'); a.href = 'timeline.html?landmark=' + encodeURIComponent(item.id);
@@ -150,18 +152,32 @@ export async function mountReaderDesign({readContext}) {
       for (const item of visible) {
         const fraction = documentaryPosition(item, c, axis); if (fraction === null) continue;
         const x = x0 + fraction * (x1 - x0), description = markerDescription(item, source);
-        const a = svgElement('a', {href: 'timeline.html?landmark=' + encodeURIComponent(item.id), 'aria-label': description, 'data-tip': description, class: 'chart-landmark'});
+        const captureDated = source === 'long' && /capture/i.test(item.date_label);
+        const a = svgElement('a', {href: 'timeline.html?landmark=' + encodeURIComponent(item.id), 'aria-label': description, 'data-tip': description, class: 'chart-landmark' + (captureDated ? ' capture-dated' : '')});
         a.append(svgElement('title', {}, description), svgElement('line', {x1: x, x2: x, y1: y0, y2: y1}), svgElement('circle', {cx: x, cy: y0 + 4, r: 4}));
-        const lane = occupied.findIndex(last => x - last > 105);
+        const lane = occupied.findIndex(last => x - last > 62);
         if (lane >= 0) {
           occupied[lane] = x;
-          const capture = /capture/i.test(item.date_label) && source === 'long';
-          a.append(svgElement('text', {x: Math.min(x + 7, x1 - 65), y: y0 + 15 + lane * 17}, (item.patch_keys[0] || '') + (capture ? ' · capture' : '')));
+          a.append(svgElement('text', {x: Math.min(x + 7, x1 - 48), y: y0 + 15 + lane * 17}, item.patch_keys[0] || ''));
         }
         group.append(a);
       }
       svg.append(group);
     }
+    updateBadge(c);
+  }
+  const badge = document.createElement('span'); badge.className = 'landmark-badge'; badge.hidden = true;
+  document.querySelector('.reader-heading .selected-date')?.after(badge);
+  function updateBadge(c) {
+    const key = c.keys[c.idx], previous = c.keys[c.idx - 1];
+    const hits = !enabled ? [] : landmarks.filter(item => source === 'championgg'
+      ? item.patch_keys.includes(key)
+      : previous !== undefined && Number.isFinite(day(item.anchor)) && day(item.anchor) > day(previous) && day(item.anchor) <= day(key));
+    badge.hidden = !hits.length;
+    if (!hits.length) { badge.textContent = ''; badge.removeAttribute('title'); return; }
+    badge.textContent = 'Documented landmark: ' + hits.map(item => item.display_title || item.title).join(' · ');
+    badge.title = (source === 'championgg' ? 'Exact native patch label. ' : 'Landmark source date falls between the previous observation and this one. ')
+      + 'Documentary context only; it does not establish when the change reached these games or any effect.';
   }
   function refresh() {
     const c = readContext();
@@ -173,7 +189,7 @@ export async function mountReaderDesign({readContext}) {
     for (const a of sources.querySelectorAll('[data-chapter-link]')) {
       if (a.dataset.chapterLink === 'timeline') continue;
       const target = a.dataset.chapterLink, view = c.view === 'popularity' && target === 'long' ? 'tables' : c.view;
-      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.42.2' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
+      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.43' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
     }
     legacyEvents.setAttribute('aria-pressed', String(c.view === 'events'));
     if (c.view === 'events') methodology.open = true;

@@ -1,3 +1,32 @@
+v1.43 — Source breaks, audit correction and reader fixes
+
+Long history: four detected source breaks (B1 2018-02-21/03-07, B2 2018-11-23/12-08,
+B3 2020-11-11/11-26, B4 2023-07-08/07-23) are added to long-base.json as metadata
+from the Gate A structural changepoint table. Every long-history line, heatmap,
+reference-group line and the overview are split at them and drawn with interval
+bands; K1/K2 (penalty-25 candidates) are dotted marks that do not split lines.
+The pool-accounting panel withholds the 60 adjacent pairs that cross a break and
+is labelled a diagnostic for this source.
+
+audit.html no longer states that later spread is lower "in every position" or
+that it "supports the visual impression". It explains why the early/late
+difference is not balance evidence, lists the source segments, and keeps the
+annual figure and the 150-comparison block record, unchanged, in a collapsed
+exploratory section. Champion.gg era-IQR note added (2017 sample ~4x smaller).
+
+Reader: compact table rows; taller history charts (H 430) and bucket heatmap rows
+(40px); bucket bars use each position's share on one table-wide scale; brighter
+coral below-average tint on the same fixed ±2 pp scale; landmark chart labels show
+patch numbers only, with capture-dated guides drawn finer; Champion.gg Jump to
+links stay inside 5.10–7.11; optional landmark badge beside the selected
+date/patch (only while landmarks are on); chronology filter for patches with a
+documented system landmark; legacy layout hidden until hydration.
+
+championgg-base.json scope string updated (no longer "private prototype").
+No statistical value, eligibility rule or saved summary changed. Statistical JSON
+payloads are byte-identical to v1.42.2; only long-base.json and
+championgg-base.json metadata changed. No analysis was rerun.
+
 v1.42.2 — Versioned presentation assets
 
 Revisioned chapter, design-module and theme URLs prevent stale browser/CDN

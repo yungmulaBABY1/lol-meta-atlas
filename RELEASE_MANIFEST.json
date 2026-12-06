@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.42.2",
+  "release_version": "NEW25_v1.43",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -9,7 +9,7 @@
   "statistics_changed": false,
   "raw_data_included": false,
   "published": true,
-  "scope": "Existing computed aggregates and documentary metadata; presentation updated without new analysis",
+  "scope": "Existing computed aggregates and documentary metadata; presentation and metadata updated without new analysis",
   "source_dispositions": {
     "HF01": "CONDITIONAL_SCOPED: pinned uploader card explicitly states CC BY 4.0; attribute and indicate aggregation; upstream scope remains documented",
     "Champion.gg": "CONDITIONAL_SCOPED: explicit data licence not located in reviewed repository materials; no applicable prohibition established; proposed release is independently calculated factual aggregates, not a database mirror",
@@ -31,13 +31,13 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 1511,
-      "sha256": "0a10d8b999279cff26c051c5165e7fc91da2932cca8b39250993bbb0ef04a52e"
+      "bytes": 3316,
+      "sha256": "a33341a95368d7e57e870e582c5f9e09b4fb1f379c334d7e014adbdd3ea924b8"
     },
     {
       "path": "README.txt",
-      "bytes": 1883,
-      "sha256": "1c430556a2bbbc9024ecbd299ecf0ac94a8a93b1b0b20bd88663d5e57d0d35cf"
+      "bytes": 2139,
+      "sha256": "c934aee719fcd9e11e787b90adf172070b247c34bdf0ebab039e57118ec08b80"
     },
     {
       "path": "TAXONOMY_ATTRIBUTION.txt",
@@ -61,8 +61,8 @@
     },
     {
       "path": "assets/catalog.mjs",
-      "bytes": 5171,
-      "sha256": "6cd9be93f19b0ec25f717d0b864cea260a7a8ece498eaa3944a55277c5c39f7f"
+      "bytes": 6184,
+      "sha256": "8d12adf04c27cc2c1d6d9aca2e29119dfb2520ceba9d2d6a6ec36a2bb98922a8"
     },
     {
       "path": "assets/championgg_context.png",
@@ -71,13 +71,13 @@
     },
     {
       "path": "assets/chapter-championgg.mjs",
-      "bytes": 72966,
-      "sha256": "df843aa887df7acdbab3473c6e0bfc0394bf21df1cada8702c3b6aa3c2b9a656"
+      "bytes": 73112,
+      "sha256": "8cd089588fc63264aab8b27254f55d1445242c577b244519d419150a8cdaca1b"
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 73148,
-      "sha256": "bd0d3c76212916a635f528e0451df6b90ad6ab8dc7ad2a094b6ff18875b4d925"
+      "bytes": 75930,
+      "sha256": "a34128f6bdeb6fa30964e6317e99dd7144badea7b26accea36570f88ac7b343f"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -96,8 +96,8 @@
     },
     {
       "path": "assets/composition.js",
-      "bytes": 9628,
-      "sha256": "e3bdab45cec8f169fc42623b31ccbb9865936713608cb8ec9b8a5829e46d6f84"
+      "bytes": 10119,
+      "sha256": "eb4f7e38ab37636c4065e11bbcb2e6f29c23da3849d46d334489ab8ad55d30af"
     },
     {
       "path": "assets/data/catalog-all.json",
@@ -116,8 +116,8 @@
     },
     {
       "path": "assets/data/championgg-base.json",
-      "bytes": 10134,
-      "sha256": "340159699a39f6723e6a7cc49aa52bc99ab705cafceba89e31c30d182530c177"
+      "bytes": 10126,
+      "sha256": "8586a40349e859a48ab7f8ab1fd4e59d8e7f82048028dd6959ca8740d5a545ca"
     },
     {
       "path": "assets/data/championgg-classes-ALL_PUBLISHED_FLAGGED.json",
@@ -166,8 +166,8 @@
     },
     {
       "path": "assets/data/long-base.json",
-      "bytes": 63487,
-      "sha256": "1869fd8daf64bba8aa8d4a9b0a241db4b17c362936ab5c7a966ae5c2e53004d8"
+      "bytes": 64739,
+      "sha256": "653963eb60ed12775e170a28f9359d62ff777877f2264f7c62866fc59bce610c"
     },
     {
       "path": "assets/data/long-classes-COMMON_LISTED_QC.json",
@@ -336,8 +336,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 13573,
-      "sha256": "77679cc19577509fd3484e9e3c1985f535239aadf355161d08bfff498144ee2d"
+      "bytes": 15407,
+      "sha256": "37136b60a6c30fcc70322de4de95cb69b9549afbd89d4479dfab6bb498fa5f5b"
     },
     {
       "path": "assets/reader-labels.js",
@@ -361,8 +361,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 11748,
-      "sha256": "068985b6dd586c04f74e67ba54a92f1487a42426bc82b8003854509a80ce4388"
+      "bytes": 13382,
+      "sha256": "ed50d1e60edca06eff61fd032e7572f7c72b02d614c08646c738e893fe32bea8"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -386,23 +386,23 @@
     },
     {
       "path": "audit.html",
-      "bytes": 3858,
-      "sha256": "0f75d5f2461c611307dec6c39d25e2898b15c1d84feba556227f7a6313b6bf9d"
+      "bytes": 7352,
+      "sha256": "4dd9b24807e2027f3c73a99d9d9bf442e4cd36eb1932f9992b995f0e21d62fa8"
     },
     {
       "path": "championgg.html",
-      "bytes": 30033,
-      "sha256": "d3c341b049ac3a28c7a91d7b66c2dae27febf6026896d43f196aa1e77cb7e1e3"
+      "bytes": 30111,
+      "sha256": "e15d9a982e4ec075f036eb29ed6e128c90dd51f9c7e66a92ad11c4ecdb13859d"
     },
     {
       "path": "chronology.html",
-      "bytes": 7261,
-      "sha256": "fc780de7bacaf2bec0e12391d74a478a4fe1be0e39b1614b8d8b1feb7308fa72"
+      "bytes": 7657,
+      "sha256": "e81b8de64e030f9bc62f9d470533ac8c50075d2c2a29e911fa2009cbdaffc388"
     },
     {
       "path": "eligibility.html",
-      "bytes": 4440,
-      "sha256": "ce7e61737a70b7243584a471433217039e559e43d1a5d8fbb9b783d09afa4eed"
+      "bytes": 4647,
+      "sha256": "8fdad0209dd1019f676d69b3dfcb98d9f7fc00148f0f7c2a82aaf77e07e7b3f0"
     },
     {
       "path": "era-evidence.html",
@@ -411,13 +411,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 30837,
-      "sha256": "d6df15d90dd7179a2a042414711d228eeceab53b4661acae55c76a2b56039a85"
+      "bytes": 30914,
+      "sha256": "7f779e8983096cf952c40c03fab5be65a2ccdffaf98fa6cfd6ea146ec1481339"
     },
     {
       "path": "methods.html",
-      "bytes": 6495,
-      "sha256": "ad80ae67deaed6368fd0aa47214f32465147678c76737b31cac25a7d4f4cfded"
+      "bytes": 8476,
+      "sha256": "1ead2d929535e88e26aa0b75da579b102603bd2f2a29001448874f07da174ef0"
     },
     {
       "path": "milestones.html",
@@ -430,13 +430,18 @@
       "sha256": "7d376f5311070fddda27c6ca4d8b1bffe70d9aacce017d62908768f2c224b067"
     },
     {
+      "path": "tests/source-breaks.test.mjs",
+      "bytes": 2272,
+      "sha256": "8a20c18edb07da63315bcb6577e536670e9923e8d7b654ba8fb9a66ba01c5e0a"
+    },
+    {
       "path": "timeline.html",
       "bytes": 246513,
       "sha256": "6dd978bb9054929c196832bd185cefa4ce0f3698d3f55a2dd7fe5bdf605c9ba6"
     }
   ],
-  "previous_public_commit": "78df8545d859568d6fbe64875acf6aaa567b1dae",
-  "presentation_revision": "Isolate view selectors and version presentation URLs to refresh browser/CDN caches",
+  "previous_public_commit": "14c8cf97da2885d7360dce6c2f27f106dc064435",
+  "presentation_revision": "Mark detected long-history source breaks; correct audit.html; compact tables, taller charts, share-scaled bucket bars, landmark label and badge changes",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {
@@ -696,5 +701,10 @@
       "id": "atlas-data",
       "sha256": "08939f71a969b18aba797dbcb8e9fe3935e7f3b6b4ebf8cac80b6ee3152a2a97"
     }
-  ]
+  ],
+  "metadata_changes": [
+    "assets/data/long-base.json: added source_segments, source_breaks, source_soft_marks, source_break_provenance (from Gate A v1.1 structural_break_candidates.csv)",
+    "assets/data/championgg-base.json: meta.scope text"
+  ],
+  "v143_patch_note": "Applied as a direct source patch; the v1.42 builder was not rerun."
 }

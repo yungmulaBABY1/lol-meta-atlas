@@ -6,12 +6,14 @@
   const reasons={DOCUMENTED_SAMPLE_VOLUME_TRANSITION:'Flagged sampling-volume transition',MISMATCH_comparison_segment_id:'Source queue-era boundary',t0_HELD:'Earlier observation is held',t1_HELD:'Later observation is held',t0_MISSING:'Earlier patch is missing',t1_MISSING:'Later patch is missing',EMPTY_ENDPOINT_OR_SHARED_SET:'An endpoint or the common eligible pool is empty',SMALL_SHARED_SET:'Fewer than 10 shared entries',LOW_ENDPOINT_RETENTION:'Less than 80% of one endpoint pool is shared',DATE_GAP_OUTSIDE_PRIMARY_GUARD:'Date gap exceeds the 45-day display limit',INCOMPLETE_RETAINED_ROSTER:'Published roster was not fully retained'};
   const roleNames={top:'Top',jungle:'Jungle',middle:'Mid',bottom:'Bot',support:'Support'};
   function number(x,signed=false){const v=Math.abs(x)<.005?0:x;return (signed&&v>0?'+':'')+v.toFixed(2);}
-  function model(data,state,metric='iqr'){
+  function model(data,state,metric='iqr',breaks=[]){
     if(metric==='bucket'&&state.bucket>=10)return {kind:'unsupported',message:'Pool-change accounting is available for the original WR ranges. Overlapping thresholds are available in the tables and history chart.'};
     const date=data.meta.slots[state.idx];
     if(!data.meta.policies.includes(state.elig))return {kind:'unsupported',message:'This champion-pool rule has no composition comparison. Choose the source-check view or a pick-rate/game-count filter.'};
     const r=data.records[`${state.elig}|${state.role}|${date}`];
     if(!r)return {kind:'first',message:'There is no earlier source observation in this chapter to compare.'};
+    const crossing=(breaks||[]).find(b=>r.t0<=b.before&&r.t1>=b.after);
+    if(crossing)return {kind:'blocked',record:{...r,status:'BLOCKED',reasons:['SOURCE_STRUCTURAL_BREAK_'+crossing.id]},message:`This pair crosses source break ${crossing.id} (between ${crossing.before} and ${crossing.after}), so it is not compared.`};
     if(r.status!=='PASS')return {kind:r.status.toLowerCase(),record:r,message:r.reasons.map(x=>reasons[x]||x.replaceAll('_',' ')).join(' · ')};
     const key=metric==='bucket'?'bucket_fraction_'+bucketKeys[state.bucket]:metric;
     const scale=metric==='bucket'?100:1;
@@ -20,10 +22,10 @@
     return {kind:'ready',record:r,metric:key,label:metric==='bucket'?`${buckets[state.bucket]} bucket share`:labels[metric],values,endpointUnit:metric==='mean'||metric==='bucket'?'%':'pp'};
   }
   function downloadObject(data,state,metric,record){return {schema:data.meta.schema,source:data.meta.source_id,selected_state:{role:state.role,eligibility_policy:state.elig,observation_id:data.meta.slots[state.idx],metric:metric==='bucket'?'bucket_fraction_'+bucketKeys[state.bucket]:metric,bucket_index:state.bucket,bucket_label:buckets[state.bucket]},pair_manifest_sha256:data.meta.pair_manifest_sha256,record,definition:data.meta.definition,qualifications:data.meta.qualifications,operational_guards:data.meta.guards};}
-  function mount({data=null,dataUrl=null,readState,parent}){
+  function mount({data=null,dataUrl=null,readState,parent,breaks=[],diagnostic=''}){
     if(!parent)throw Error('Missing table view');
     const panel=document.createElement('details');panel.id='compositionPanel';panel.className='cmp-panel';
-    panel.innerHTML='<summary>What changed in the pool?</summary><div class="cmp-body"><p class="cmp-intro">Compare the selected observation with its immediate predecessor, within the same source and eligibility view.</p><label class="cmp-control">Compare<select id="compositionMetric" aria-label="Composition comparison statistic"></select></label><div id="compositionContent" aria-live="polite"></div><p class="cmp-caveat">These are equally weighted published champion-role estimates. Source sampling, player mix and measurement noise remain unresolved. This accounting does not identify balance-patch effects.</p><button id="compositionDownload" type="button">Download selected comparison</button></div>';
+    panel.innerHTML='<summary>'+(diagnostic?'Pool accounting · diagnostic':'What changed in the pool?')+'</summary><div class="cmp-body"><p class="cmp-intro">Compare the selected observation with its immediate predecessor, within the same source and eligibility view.</p>'+(diagnostic?'<p class="cmp-note cmp-diagnostic">'+diagnostic+'</p>':'')+'<label class="cmp-control">Compare<select id="compositionMetric" aria-label="Composition comparison statistic"></select></label><div id="compositionContent" aria-live="polite"></div><p class="cmp-caveat">These are equally weighted published champion-role estimates. Source sampling, player mix and measurement noise remain unresolved. This accounting does not identify balance-patch effects.</p><button id="compositionDownload" type="button">Download selected comparison</button></div>';
     parent.appendChild(panel);
     const select=panel.querySelector('select');for(const [key,label]of Object.entries(labels)){const o=document.createElement('option');o.value=key;o.textContent=label;select.appendChild(o);}
     const target=panel.querySelector('#compositionContent'),download=panel.querySelector('#compositionDownload');
@@ -33,7 +35,7 @@
     function refresh(){
       if(!panel.open){current=null;download.hidden=true;return;}
       if(!data){download.hidden=true;target.innerHTML=loadError?'<p class="cmp-empty">The comparison data could not be loaded. Your original tables remain available.</p><button type="button" id="compositionRetry">Retry loading comparison</button>':'<p class="cmp-note">Loading this source’s comparison data…</p>';const retry=target.querySelector('#compositionRetry');if(retry)retry.onclick=load;else load();return;}
-      const state=readState(),m=model(data,state,select.value);current=m.record||null;download.hidden=!current;
+      const state=readState(),m=model(data,state,select.value,breaks);current=m.record||null;download.hidden=!current;
       if(m.kind==='first'||m.kind==='unsupported'){
         target.innerHTML=`<p class="cmp-empty">${escape(m.message)}</p>`;return;
       }
