@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.43",
+  "release_version": "NEW25_v1.43.1",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -86,13 +86,13 @@
     },
     {
       "path": "assets/chapter-championgg.mjs",
-      "bytes": 73112,
-      "sha256": "8cd089588fc63264aab8b27254f55d1445242c577b244519d419150a8cdaca1b"
+      "bytes": 73114,
+      "sha256": "55b8cb04b1f8bce24311a1e65ee8a73c866162997c10c05ddf6a61802152cb8b"
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 75927,
-      "sha256": "3849c183e6a5428c6528c468e750bf11954599ba6ef586ca777ea1e77cfb05a2"
+      "bytes": 75929,
+      "sha256": "9723b1283fcf331890849e2cbb424ec076bd7b88e2bdfa2ac34375552627a785"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -356,8 +356,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 17677,
-      "sha256": "58a8925970a3a07fe7897206e7c08dc6889c74793aeb06916b1ef974867e1357"
+      "bytes": 17681,
+      "sha256": "ceeaa19b68bba6f9f3d3d122d66be49af85153e806f300e73e456af71881ce54"
     },
     {
       "path": "assets/reader-labels.js",
@@ -416,8 +416,8 @@
     },
     {
       "path": "championgg.html",
-      "bytes": 30111,
-      "sha256": "e15d9a982e4ec075f036eb29ed6e128c90dd51f9c7e66a92ad11c4ecdb13859d"
+      "bytes": 30115,
+      "sha256": "7ce13d87b7f87040149ef43081b29ba57b1e72bc96387202d1400963e28f88cb"
     },
     {
       "path": "chronology.html",
@@ -436,8 +436,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 30914,
-      "sha256": "7f779e8983096cf952c40c03fab5be65a2ccdffaf98fa6cfd6ea146ec1481339"
+      "bytes": 30918,
+      "sha256": "5082ad12d69e0ba174a4bce50d184e7968e354caa75b1b6b8a19e53489eaeb59"
     },
     {
       "path": "methods.html",
