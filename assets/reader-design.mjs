@@ -87,7 +87,7 @@ export async function mountReaderDesign({readContext}) {
     quick.innerHTML = source === 'championgg'
       ? '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="championgg.html?landmark=M_V1_17_S_5_22#sv=1&chapter=championgg&role=bottom&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.22">5.22 Marksmen</a><a href="championgg.html?landmark=M_V1_17_S_6_9#sv=1&chapter=championgg&role=middle&from=6.2&to=6.21&view=history&elig=QC_N_GE_1000&patch=6.9">6.9 Mages</a><a href="championgg.html?landmark=M_V1_17_S_6_22#sv=1&chapter=championgg&role=middle&from=6.19&to=6.24&view=history&elig=QC_N_GE_1000&patch=6.22">6.22 Assassins</a>'
       : '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14">7.22 Runes</a><a href="index.html?landmark=M_V1_17_S_12_10#sv=1&chapter=long&role=top&from=2022-01-12&to=2022-12-17&view=history&elig=PR_GE_1&date=2022-05-26">12.10 Durability</a>';
-    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.44'); link.href = url.pathname + url.search + url.hash; }
+    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.45'); link.href = url.pathname + url.search + url.hash; }
     sources.after(quick); quick.after(scope);
   }
   // All chart guides use the same setting; preserve it in the URL query without
@@ -114,6 +114,88 @@ export async function mountReaderDesign({readContext}) {
       history.replaceState(null, '', url); refreshCharts();
     };
     toggles.push(check); notes.push({note, list});
+  }
+  mountCompactLayout();
+
+  // v1.45 presentation: compact header, one History chart at a time, short chart keys.
+  function mountCompactLayout() {
+    // Chapter switch and the scope line share one row; the title sits beside them on wide screens.
+    const row = document.createElement('div'); row.className = 'atlas-source-row';
+    sources.before(row); row.append(sources, scope);
+    header.classList.add('atlas-compact-header');
+    // Landmark jumps live with the landmark controls instead of the page header.
+    if (quick) {
+      const hosts = [...document.querySelectorAll('.landmark-controls')];
+      hosts.forEach((host, i) => {
+        const jumps = i === 0 ? quick : quick.cloneNode(true);
+        jumps.classList.add('landmark-jumps');
+        host.querySelector('label').after(jumps);
+      });
+      if (!hosts.length) quick.remove();
+    }
+    // History: one chart at a time, chosen with a small switch.
+    const historyView = document.getElementById('reader-history');
+    const charts = [['tails', 'Top & bottom groups', 'tailTrend'], ['bucket', 'One bucket', 'bucketTrend'], ['map', 'All buckets', 'bucketMap']]
+      .map(([key, label, id]) => [key, label, document.getElementById(id)?.closest('.panel')]).filter(item => item[2]);
+    if (historyView && charts.length > 1) {
+      const bar = document.createElement('div'); bar.className = 'segmented history-switch';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'History chart');
+      let chosen = initialQuery.get('chart'); if (!charts.some(item => item[0] === chosen)) chosen = 'tails';
+      const apply = () => {
+        for (const [key, , panel] of charts) panel.hidden = key !== chosen;
+        window.atlasRefit?.();
+        bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.historyChart === chosen)));
+      };
+      for (const [key, label] of charts) {
+        const button = document.createElement('button'); button.type = 'button'; button.dataset.historyChart = key; button.textContent = label;
+        button.onclick = () => {
+          chosen = key; apply(); const url = new URL(location.href);
+          if (key === 'tails') url.searchParams.delete('chart'); else url.searchParams.set('chart', key);
+          history.replaceState(null, '', url);
+        };
+        bar.append(button);
+      }
+      charts[0][2].before(bar); apply();
+    }
+    // Source-break key: one visible line; the rest behind a toggle.
+    const breakKey = document.querySelector('.source-break-key');
+    if (breakKey) {
+      const link = breakKey.querySelector('a');
+      breakKey.innerHTML = '<span class="source-break-swatch" aria-hidden="true"></span>Shaded bands B1–B4 are changes in the source’s structure, not gameplay events. Lines are split at each band.';
+      const about = document.createElement('details'); about.className = 'chart-about';
+      about.innerHTML = '<summary>About the bands</summary><p>The bands come from a structural-break scan of the source’s coverage and formatting; their widths show the gap between the two observations on either side, not an exact date. Comparisons are not made across a band. Dotted K1–K2 marks are weaker candidates that do not split lines.</p>';
+      if (link) about.querySelector('p').append(' ', link);
+      breakKey.after(about);
+    }
+    // Long chart notes: first sentence stays visible, the rest moves behind "About this chart".
+    const selectors = ['#reader-tables .twocol .note', '#reader-history .panel-body > p.caption', '#reader-classes .class-reading-note', '#reader-classes .panel-body > .note'];
+    for (const note of document.querySelectorAll(selectors.join(','))) if (note.textContent.length > 120) aboutNote(note);
+  }
+  function aboutNote(note) {
+    const key = document.createElement('p'); key.className = (note.className + ' chart-key').trim();
+    const about = document.createElement('details'); about.className = 'chart-about';
+    about.innerHTML = '<summary>About this chart</summary>';
+    const body = document.createElement('div'); about.append(body);
+    note.after(key, about); note.hidden = true; note.dataset.noteSource = 'true';
+    const sync = () => {
+      const text = note.textContent.trim(), match = text.match(/^([\s\S]+?[.!?])\s+([\s\S]+)$/);
+      key.textContent = match ? match[1] : text;
+      if (!match) { body.replaceChildren(); about.hidden = true; return; }
+      about.hidden = false;
+      // Keep any links or markup by cloning the note, then drop the leading sentence.
+      const clone = note.cloneNode(true); clone.hidden = false; clone.removeAttribute('id'); clone.removeAttribute('data-note-source');
+      clone.className = 'chart-about-body'; trimLeading(clone, match[1].length); body.replaceChildren(clone);
+    };
+    new MutationObserver(sync).observe(note, {childList: true, characterData: true, subtree: true}); sync();
+  }
+  function trimLeading(root, count) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let skip = count + (root.textContent.length - root.textContent.trimStart().length);
+    for (let node = walker.nextNode(); node && skip > 0; node = walker.nextNode()) {
+      const take = Math.min(skip, node.data.length); node.data = node.data.slice(take); skip -= take;
+    }
+    root.normalize();
+    const lead = document.createTreeWalker(root, NodeFilter.SHOW_TEXT).nextNode(); if (lead) lead.data = lead.data.trimStart();
   }
   const geometry = [
     ['tailTrend', 'trend'], ['bucketTrend', 'trend'], ['bucketMap', 'bucket'],
@@ -172,6 +254,9 @@ export async function mountReaderDesign({readContext}) {
       if (kind === 'classes') { x0 = 105; x1 = W - 38; y0 = 25; y1 = H - 35; }
       if (kind === 'bucket' || kind === 'taxonomy') { const L = kind === 'bucket' ? 112 : 162, step = (W - L - 20) / n; x0 = L + step / 2; x1 = W - 20 - step / 2; y0 = kind === 'bucket' ? 15 : 20; y1 = H - (kind === 'bucket' ? 40 : 38); axis = 'slot'; }
       if (kind === 'popularity') { x0 = 54; x1 = W - 16; y0 = 20; y1 = H - 48; }
+      // v1.45: charts publish their own plot box (first/last slot x, top/bottom y).
+      const plot = (svg.dataset.plot || '').split(' ').map(Number);
+      if (plot.length === 4 && plot.every(Number.isFinite)) [x0, x1, y0, y1] = plot;
       drawContextBands(svg, c, axis, x0, x1, y0, y1);
       if (!enabled) continue;
       const group = svgElement('g', {'data-landmark-guides': 'true', 'aria-label': 'Documentary landmarks, not causal effects'});
@@ -216,10 +301,11 @@ export async function mountReaderDesign({readContext}) {
     for (const a of sources.querySelectorAll('[data-chapter-link]')) {
       if (a.dataset.chapterLink === 'timeline') continue;
       const target = a.dataset.chapterLink, view = c.view === 'popularity' && target === 'long' ? 'tables' : c.view;
-      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.44' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
+      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.45' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
     }
     legacyEvents.setAttribute('aria-pressed', String(c.view === 'events'));
     if (c.view === 'events') methodology.open = true;
+    window.atlasRefit?.();
     refreshCharts();
   }
   // Late-loading historical navigator is moved out of the opening flow as well.

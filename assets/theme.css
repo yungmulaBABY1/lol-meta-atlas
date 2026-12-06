@@ -112,3 +112,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .controls-inline .history-lines-label{margin-left:14px}
 .roleLegend .legend-off{opacity:.3}
 
+/* v1.45 presentation: charts at 1:1 scale, compact header, one History chart at a time */
+svg.fit{min-width:0!important;width:100%;height:auto;display:block}
+.end-label{font-size:12px;font-weight:700;paint-order:stroke;stroke:#0d1b28;stroke-width:3px;stroke-linejoin:round}
+.chart.compact .axis{font-size:12.5px}
+.atlas-source-row{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px}
+.atlas-source-row .atlas-source-switch{margin-top:0}
+.atlas-source-row .atlas-scope{margin:0;line-height:1.4}
+.atlas-reader header.atlas-compact-header{padding:14px 0 12px}
+.atlas-reader header.atlas-compact-header h1{font-size:2.1rem;margin:2px 0 4px}
+.atlas-reader header.atlas-compact-header .deck{margin:0}
+@media(min-width:1100px){
+  .atlas-reader header.atlas-compact-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:28px}
+  .atlas-reader header.atlas-compact-header .atlas-source-row{justify-content:flex-end;margin-top:0}
+  .atlas-reader header.atlas-compact-header .atlas-scope{text-align:right;max-width:34ch}
+}
+.landmark-controls .landmark-jumps{margin:0;flex:1 1 auto;flex-wrap:wrap;overflow:visible}
+.landmark-controls .landmark-jumps a{min-height:36px}
+body[data-reader-mode="tables"] #roleControls,body[data-reader-mode="tables"] .reader-mobile-role{display:none!important}
+.history-switch{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.history-switch button{min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid #36586c;background:#0f2231;color:#cfe0ea;font:inherit;font-size:.9rem;cursor:pointer}
+.history-switch button:hover{border-color:#7fc5ae}
+.history-switch button[aria-pressed="true"]{background:#1b4545;border-color:#7fc5ae;color:#f2fffb;box-shadow:inset 0 -2px #79d8bd}
+.chart-key{margin:10px 0 2px}
+.chart-about{margin:0 0 8px;font-size:.875rem;color:#b9ccd8}
+.chart-about>summary{cursor:pointer;color:#9fd3c3;min-height:36px;display:flex;align-items:center;width:max-content;max-width:100%}
+.chart-about .chart-about-body,.chart-about>p{margin:4px 0 6px;max-width:110ch;padding:0;border:0;background:none;color:#b9ccd8;font-size:.875rem}
+.source-break-key+.chart-about{margin-top:-6px}
+@media(max-width:720px){
+  .atlas-reader header.atlas-compact-header h1{font-size:1.7rem}
+  .atlas-reader header.atlas-compact-header .eyebrow{display:none}
+  .atlas-source-row{margin-top:10px}
+  .atlas-source-row .atlas-source-switch{width:100%}
+  .atlas-source-row .atlas-scope{max-width:none}
+  .history-switch button{flex:1 1 0;padding:8px 6px;font-size:.85rem}
+}
+.chart-about>summary{list-style:none}
+.chart-about>summary::-webkit-details-marker{display:none}
+.chart-about>summary::before{content:"▸";display:inline-block;width:1em;color:#7fc5ae}
+.chart-about[open]>summary::before{content:"▾"}
+@media(max-width:720px){
+  #reader-history .panel-head .controls-inline{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;align-items:end;width:100%}
+  #reader-history .panel-head .controls-inline label{grid-row:1;font-size:.8rem;margin:0}
+  #reader-history .panel-head .controls-inline select{grid-row:2;width:100%;min-width:0}
+  .landmark-controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+  .landmark-controls .landmark-jumps{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px 14px}
+  .landmark-controls .landmark-jumps::-webkit-scrollbar{display:none}
+  .landmark-controls .landmark-jumps a,.landmark-controls .landmark-jumps span{flex:none;white-space:nowrap}
+}
+@media(max-width:600px){body[data-reader-mode="tables"] .reader-controls>.toolbar{grid-template-columns:minmax(0,1fr)!important;display:grid}body[data-reader-mode="tables"] .reader-controls>.toolbar .control{width:100%}}
