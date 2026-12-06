@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-  const groupLabels={system:'System changes',solo_queue:'Solo-queue accounts',professional:'Professional records',unknown:'Mixed-scope accounts'};
+  const groupLabels={system:'System changes',ranked_queue:'Ranked queue context',solo_queue:'Solo-queue accounts',professional:'Professional records',unknown:'Mixed-scope accounts'};
   const displayTitle=item=>item?.display_title||item?.title||item?.label||'';
   const evidentiarySubtitle=item=>item?.evidentiary_subtitle||'';
   function asExport(item,sources=[]){return {schema:'NEW25_DOCUMENTARY_EXPORT_1',record:JSON.parse(JSON.stringify({...item,display_title:displayTitle(item),evidentiary_subtitle:evidentiarySubtitle(item)})),source_records:JSON.parse(JSON.stringify(sources)),export_scope:'Documentary record only; no statistical match, era interval or effect estimate.'};}
@@ -8,7 +8,7 @@
   function yearOf(key,source){return source==='long'?key.slice(0,4):String(2010+Number(key.split('.')[0]));}
   function target(item,context){
     if(!item)return {kind:'none'};
-    if(item.domain==='professional'||item.kind!=='system'&&item.domain!=='solo_queue')return {kind:'scope',message:item.domain==='professional'?'This record concerns professional play or format. Professional statistics are a separate layer; the ranked histories here do not measure it.':'These accounts mix populations. They cannot define a comparable statistical cohort in these histories.'};
+    if(item.domain==='professional'||item.kind!=='system'&&item.domain!=='solo_queue'&&item.domain!=='ranked_queue')return {kind:'scope',message:item.domain==='professional'?'This record concerns professional play or format. Professional statistics are a separate layer; the ranked histories here do not measure it.':'These accounts mix populations. They cannot define a comparable statistical cohort in these histories.'};
     if(context.source==='championgg'&&item.patch_keys.length){
       const compare=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1];};
       if(item.patch_keys.every(p=>compare(p,context.keys[0])<0||compare(p,context.keys.at(-1))>0))return {kind:'outside',message:`The documented patch ${item.patch_keys.join(', ')} is outside this source’s ${context.keys[0]}–${context.keys.at(-1)} coverage. The historical sources remain available below.`};

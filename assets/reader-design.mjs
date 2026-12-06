@@ -94,7 +94,7 @@ export async function mountReaderDesign({readContext}) {
   // changing the existing versioned statistical saved-view codec.
   const initialQuery = new URL(location.href).searchParams;
   let enabled = initialQuery.get('landmarks') === '1' || initialQuery.has('landmark');
-  let landmarks = [], loadError = false;
+  let landmarks = [], contexts = [], loadError = false;
   const toggles = [], notes = [];
   for (const view of ['history', 'classes', 'popularity']) {
     const panel = document.getElementById('reader-' + view); if (!panel) continue;
@@ -119,6 +119,32 @@ export async function mountReaderDesign({readContext}) {
     ['tailTrend', 'trend'], ['bucketTrend', 'trend'], ['bucketMap', 'bucket'],
     ['cleanClassLines', 'classes'], ['taxonomyMap', 'taxonomy'], ['popChart', 'popularity']
   ];
+  // Population context bands (always on, long history only): documentary dates, not breaks or effects.
+  function fractionOf(ms, c, axis) {
+    const first = day(c.keys[c.from]), last = day(c.keys[c.to]);
+    if (axis === 'calendar') return (ms - first) / (last - first);
+    let upper = c.keys.findIndex((key, i) => i >= c.from && i <= c.to && day(key) >= ms);
+    if (upper < 0) return 1; if (upper <= c.from) return 0;
+    const lower = upper - 1;
+    return (lower - c.from + (ms - day(c.keys[lower])) / (day(c.keys[upper]) - day(c.keys[lower]))) / (c.to - c.from);
+  }
+  function drawContextBands(svg, c, axis, x0, x1, y0, y1) {
+    if (source !== 'long' || !contexts.length || c.to <= c.from) return;
+    const first = day(c.keys[c.from]), last = day(c.keys[c.to]);
+    const group = svgElement('g', {'data-context-bands': 'true', 'aria-label': 'Ranked queue context, not a source break or effect'});
+    for (const item of contexts) {
+      const b = item.context_band;
+      for (const [from, to, cls] of [[b.start, b.end, 'context-band'], [b.end, b.tail_end, 'context-band tail']]) {
+        const s = Math.max(day(from), first), e = Math.min(day(to), last); if (!(e > s)) continue;
+        const xa = x0 + fractionOf(s, c, axis) * (x1 - x0), xb = x0 + fractionOf(e, c, axis) * (x1 - x0);
+        const tipText = `${item.display_title}\n${cls === 'context-band' ? b.start_note : b.end_note}\nPopulation context from documentary sources; the long history mixes Normal and Ranked and reports no queue shares. Not a source break; lines are not split.`;
+        const g = svgElement('g', {class: cls, 'data-tip': tipText}); g.append(svgElement('title', {}, tipText), svgElement('rect', {x: xa, y: y0, width: Math.max(1, xb - xa), height: y1 - y0}));
+        if (cls === 'context-band' && xb - xa > 70) g.append(svgElement('text', {x: xa + 6, y: y1 - 24}, 'Dynamic Queue (ranked)'));
+        group.append(g);
+      }
+    }
+    svg.insertBefore(group, svg.querySelector('polyline, rect[tabindex], g[tabindex], circle') || null);
+  }
   function refreshCharts() {
     const c = readContext();
     for (const check of toggles) check.checked = enabled;
@@ -138,8 +164,7 @@ export async function mountReaderDesign({readContext}) {
     }
     for (const [id, kind] of geometry) {
       const svg = document.querySelector('#' + id + ' svg'); if (!svg) continue;
-      svg.querySelectorAll('[data-landmark-guides]').forEach(node => node.remove());
-      if (!enabled) continue;
+      svg.querySelectorAll('[data-landmark-guides],[data-context-bands]').forEach(node => node.remove());
       const box = svg.viewBox.baseVal, W = box.width, H = box.height;
       let x0, x1, y0, y1, axis = source === 'long' ? 'calendar' : 'slot';
       const n = c.to - c.from + 1;
@@ -147,6 +172,8 @@ export async function mountReaderDesign({readContext}) {
       if (kind === 'classes') { x0 = 105; x1 = W - 38; y0 = 25; y1 = H - 35; }
       if (kind === 'bucket' || kind === 'taxonomy') { const L = kind === 'bucket' ? 112 : 162, step = (W - L - 20) / n; x0 = L + step / 2; x1 = W - 20 - step / 2; y0 = kind === 'bucket' ? 15 : 20; y1 = H - (kind === 'bucket' ? 40 : 38); axis = 'slot'; }
       if (kind === 'popularity') { x0 = 54; x1 = W - 16; y0 = 20; y1 = H - 48; }
+      drawContextBands(svg, c, axis, x0, x1, y0, y1);
+      if (!enabled) continue;
       const group = svgElement('g', {'data-landmark-guides': 'true', 'aria-label': 'Documentary landmarks, not causal effects'});
       const occupied = [-Infinity, -Infinity, -Infinity];
       for (const item of visible) {
@@ -204,7 +231,9 @@ export async function mountReaderDesign({readContext}) {
   });
   try {
     const response = await fetch('assets/landmarks-data.json'); if (!response.ok) throw Error('Landmarks unavailable');
-    landmarks = (await response.json()).items.filter(item => item.kind === 'system' && item.status === 'DOCUMENTED_CHANGE').sort((a,b) => a.anchor.localeCompare(b.anchor));
+    const registry = (await response.json()).items;
+    landmarks = registry.filter(item => item.kind === 'system' && item.status === 'DOCUMENTED_CHANGE').sort((a,b) => a.anchor.localeCompare(b.anchor));
+    contexts = registry.filter(item => item.record_kind === 'ranked_queue_format_change' && item.context_band);
   } catch { loadError = true; }
   refresh(); return {refresh, refreshCharts};
 }
