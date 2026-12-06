@@ -108,4 +108,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .context-band rect{fill:#e2b25c;fill-opacity:.1;stroke:none}
 .context-band.tail rect{fill-opacity:.05}
 .context-band text{fill:#d9c08a;font-size:12px;opacity:.9;pointer-events:none}
+/* v1.44 history position filter */
+.controls-inline .history-lines-label{margin-left:14px}
+.roleLegend .legend-off{opacity:.3}
 

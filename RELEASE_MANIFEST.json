@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.43.1",
+  "release_version": "NEW25_v1.44",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 4336,
-      "sha256": "3ca5a070dad475696b26f6cdd6b6368b170a1732d5c3192c7381607f24840fa0"
+      "bytes": 4796,
+      "sha256": "b945d64073edd8d02f6668129546cfcf77e6029cd6101046165304f122d752dc"
     },
     {
       "path": "README.txt",
@@ -86,13 +86,13 @@
     },
     {
       "path": "assets/chapter-championgg.mjs",
-      "bytes": 73114,
-      "sha256": "55b8cb04b1f8bce24311a1e65ee8a73c866162997c10c05ddf6a61802152cb8b"
+      "bytes": 74414,
+      "sha256": "e3e411ef821c9bd8e77afcf5f7e925417bfb1edb09dc89d96a2b71129df77915"
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 75929,
-      "sha256": "9723b1283fcf331890849e2cbb424ec076bd7b88e2bdfa2ac34375552627a785"
+      "bytes": 77229,
+      "sha256": "11630e76f7983f29e0f0af5cee41636359c61ad75b82da5c51f29f8f9f5d35f5"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -356,8 +356,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 17681,
-      "sha256": "ceeaa19b68bba6f9f3d3d122d66be49af85153e806f300e73e456af71881ce54"
+      "bytes": 17677,
+      "sha256": "656d493e563a0a57a21387d1ea6627763e025bfe8ae95fb0e244485e600f61c7"
     },
     {
       "path": "assets/reader-labels.js",
@@ -386,8 +386,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 13735,
-      "sha256": "7035442947a527d39acb143135b8eb96e2b41592662f76fc7fbd2ac7e0813ac6"
+      "bytes": 13863,
+      "sha256": "3de84ef7b2c8d8ec41ad4b2e860a57e30456bc739565ffc2616ec226d2e6fc8c"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -401,8 +401,8 @@
     },
     {
       "path": "assets/view-state.js",
-      "bytes": 6242,
-      "sha256": "780901223e4cdc1992b6b9f0dbefc0ec7ee5efa7064613b668491ec04e19a092"
+      "bytes": 6328,
+      "sha256": "fad23eede5d847106cd308f92a8e826f4989590374936cec3debaf9af22ef6cd"
     },
     {
       "path": "attribution.html",
@@ -416,8 +416,8 @@
     },
     {
       "path": "championgg.html",
-      "bytes": 30115,
-      "sha256": "7ce13d87b7f87040149ef43081b29ba57b1e72bc96387202d1400963e28f88cb"
+      "bytes": 30111,
+      "sha256": "a0841ce28acd33df7954d9abd0e9b75603a1933a9f06ca6ca5c2f3fa11f06413"
     },
     {
       "path": "chronology.html",
@@ -436,8 +436,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 30918,
-      "sha256": "5082ad12d69e0ba174a4bce50d184e7968e354caa75b1b6b8a19e53489eaeb59"
+      "bytes": 30914,
+      "sha256": "52d2273bc3c5c52578d05515fdddc285f1e9b8b140598383e8203e402ae4618c"
     },
     {
       "path": "methods.html",
@@ -466,7 +466,7 @@
     }
   ],
   "previous_public_commit": "14c8cf97da2885d7360dce6c2f27f106dc064435",
-  "presentation_revision": "Mark detected long-history source breaks; correct audit.html; compact tables, taller charts, share-scaled bucket bars, landmark label and badge changes",
+  "presentation_revision": "History-by-position line charts gain a synced Positions dropdown (default All)",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {
