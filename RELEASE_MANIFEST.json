@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.45",
+  "release_version": "NEW25_v1.46",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 6090,
-      "sha256": "d4801a7276893ca1e9de469a14a93ad39cbb2461752bca169a1309ffdb17e258"
+      "bytes": 7316,
+      "sha256": "bebcf02cb00056481eacd77f37855ef07adb89cac3acd3e7efc84707cfb83eb4"
     },
     {
       "path": "README.txt",
@@ -76,8 +76,8 @@
     },
     {
       "path": "assets/catalog.mjs",
-      "bytes": 6184,
-      "sha256": "8d12adf04c27cc2c1d6d9aca2e29119dfb2520ceba9d2d6a6ec36a2bb98922a8"
+      "bytes": 7033,
+      "sha256": "2835ec8039cd7a356a80e3dc3768617d6086588fe6ac47c64f288de7893a9862"
     },
     {
       "path": "assets/championgg_context.png",
@@ -386,8 +386,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 17620,
-      "sha256": "53a37ce96f798982753c3e80b521862a2fa363c009beab155f09e2c5689229d8"
+      "bytes": 19406,
+      "sha256": "9f19ce1bb76b8b91bd34ab1b4250219bbf91f7a3771d330ca5a4bb83aee22e82"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -411,18 +411,18 @@
     },
     {
       "path": "audit.html",
-      "bytes": 8901,
-      "sha256": "f79b9fb0c93d25a30c83b99ceeffb212f84249c020e94ebe4c1a67bd5dffb52f"
+      "bytes": 9802,
+      "sha256": "85194c2c13cd6fc88db06233755178265b5329b6faa357505959cade400ff537"
     },
     {
       "path": "championgg.html",
       "bytes": 30111,
-      "sha256": "1e318297adadce1bbb2915027294ddc49239db94a8585290643b6f19dbcbb3da"
+      "sha256": "c7ffa3cf26878ef170441ec531e20cf034931956f8642a44f7f33075ad6c077e"
     },
     {
       "path": "chronology.html",
-      "bytes": 7657,
-      "sha256": "e81b8de64e030f9bc62f9d470533ac8c50075d2c2a29e911fa2009cbdaffc388"
+      "bytes": 7920,
+      "sha256": "0d131d130f35906bef8c94b40a6bf6525991f2f94b129b064a2e4f53717ed612"
     },
     {
       "path": "eligibility.html",
@@ -431,13 +431,13 @@
     },
     {
       "path": "era-evidence.html",
-      "bytes": 13567,
-      "sha256": "7f77554449525d97aa717fa2fe854e1b37ee9ae370ec3937886a7008e21028c0"
+      "bytes": 13140,
+      "sha256": "c4d6002968b0f028bc4705df9b7b3957e4c9e6431eb95bc53ebfc23a4c3d8a2c"
     },
     {
       "path": "index.html",
       "bytes": 30914,
-      "sha256": "1d3d19b566b5d0237e890a06ae8ad97cd0bbc4a5b3c731484ba1f4f4b17d7900"
+      "sha256": "30bfaaa3b3f7657ce76423c5d3cd881878fde73ba200353f4f78bffafb2304ef"
     },
     {
       "path": "methods.html",
@@ -446,8 +446,8 @@
     },
     {
       "path": "milestones.html",
-      "bytes": 403255,
-      "sha256": "a64427ac315e3604214f13e7be7e10d07c057af18acb6037c8b867a7bc502149"
+      "bytes": 403385,
+      "sha256": "a8726341e0ebd2a47dac5a478444622f8ea6874616ae2ea34f6f66db4eb6d84c"
     },
     {
       "path": "tests/documentary-guides.test.mjs",
@@ -456,8 +456,13 @@
     },
     {
       "path": "tests/reader-layout.test.mjs",
-      "bytes": 2320,
-      "sha256": "f971e4ae5753c8eb67ef84cc53d124b12e2ac753a76060671b0d27c2a196d6dc"
+      "bytes": 2334,
+      "sha256": "0c9717b9cae5d38a6bbc25834df5a0f2b459b4c9b9aec92af610877de5485b77"
+    },
+    {
+      "path": "tests/secondary-pages.test.mjs",
+      "bytes": 2619,
+      "sha256": "5e99da10644d6a379a105f9ee39f6016476e19c4cd862745a0d572f9da7f8c2c"
     },
     {
       "path": "tests/source-breaks.test.mjs",
@@ -470,8 +475,8 @@
       "sha256": "6dd978bb9054929c196832bd185cefa4ce0f3698d3f55a2dd7fe5bdf605c9ba6"
     }
   ],
-  "previous_public_commit": "2ec799adbd58373ffb89aeb79d583806e6d2186a",
-  "presentation_revision": "Charts drawn at displayed width (legible on phones; year ticks, end-of-line position labels); compact header; History shows one chart at a time; long chart notes keep their first sentence visible with the rest under About this chart",
+  "previous_public_commit": "bacda26e99a2207afdfc887f160e0fa65265f328",
+  "presentation_revision": "Repeated card caveats stated once per page (Milestones, Era evidence, Chronology); Chronology as compact expandable rows, 20 per page; Audit leads with the within-segment figure, METRICS and LIMITS collapsible",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {

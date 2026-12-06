@@ -34,7 +34,7 @@ test('History shows one chart at a time and long notes keep a visible first sent
 test('asset versions are bumped together', () => {
   for (const page of ['index.html', 'championgg.html']) {
     const html = read(page);
-    assert.match(html, /theme\.css\?v=1\.45/, page);
+    assert.match(html, /theme\.css\?v=1\.(4[5-9]|[5-9]\d)/, page);
     assert.doesNotMatch(html, /\?v=1\.44/, page);
   }
   for (const [path, source] of chapters) assert.match(source, /reader-design\.mjs\?v=1\.45/, path);

@@ -161,3 +161,27 @@ body[data-reader-mode="tables"] #roleControls,body[data-reader-mode="tables"] .r
   .landmark-controls .landmark-jumps a,.landmark-controls .landmark-jumps span{flex:none;white-space:nowrap}
 }
 @media(max-width:600px){body[data-reader-mode="tables"] .reader-controls>.toolbar{grid-template-columns:minmax(0,1fr)!important;display:grid}body[data-reader-mode="tables"] .reader-controls>.toolbar .control{width:100%}}
+/* v1.46: caveats stated once; compact chronology rows */
+.common-notes{border:1px solid #36586c;border-left:3px solid #dfbc75;border-radius:10px;background:#102535;padding:12px 16px;margin:14px 0;font-size:.95rem;color:#d7e4ec}
+.common-notes ul{margin:6px 0 0;padding-left:20px}
+.common-notes li{margin:2px 0}
+.catalog-row{border:1px solid #2f4d60;border-radius:9px;background:#0b1d2b;margin:6px 0}
+.catalog-row>summary{list-style:none;display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px;min-height:48px;cursor:pointer}
+.catalog-row>summary::-webkit-details-marker{display:none}
+.catalog-row>summary:hover,.catalog-row[open]>summary{background:#11293a;border-radius:9px}
+.catalog-date{font-variant-numeric:tabular-nums;color:#e4c27d;font-size:.9rem;white-space:nowrap}
+.catalog-date.undated-label{color:#9fb3c1;font-style:italic}
+.catalog-title{font-weight:600;color:#e3eef4;line-height:1.35}
+.catalog-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.catalog-body{padding:4px 14px 12px}
+.catalog-body>p{margin:8px 0;max-width:90ch}
+.catalog-body details>summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:#9fd3c3}
+.catalog-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0}
+.catalog-pager button{min-height:44px;min-width:96px;padding:8px 14px;border-radius:8px;border:1px solid #36586c;background:#0f2231;color:#dceaf2;font:inherit;cursor:pointer}
+.catalog-pager button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){
+  .catalog-row>summary{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
+  .catalog-date{grid-column:1;grid-row:1}
+  .catalog-tags{grid-column:2;grid-row:1}
+  .catalog-title{grid-column:1/-1;grid-row:2}
+}

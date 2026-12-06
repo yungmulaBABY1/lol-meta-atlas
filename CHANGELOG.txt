@@ -1,3 +1,25 @@
+v1.46 — Caveats stated once; compact Chronology and Audit
+
+Milestones: "Gameplay activation: unresolved. No effect estimate." and "Era
+onset/end: unverified…" are no longer printed on every card; the count line for
+each view states them once. Notes shared by every era account are listed once in
+an "Applies to every account below" box. A footer sentence that repeated the
+warning box is removed. Era evidence: the two notes repeated on all four accounts
+and "These are not era start/end dates" are stated once at the top.
+
+Chronology: records are compact rows (date, title, patch and landmark tags) that
+expand to the full record and sources, 20 per page with Previous/Next. The default
+view drops from about 40 phone screens to 4. "Gameplay activation remains
+unresolved" moved from each record to the page warning; a record that does state an
+activation date still shows it.
+
+Audit: the within-segment figure now comes first, followed by the reasons the
+early/late difference is not balance evidence and the segment definitions. METRICS
+and LIMITS are collapsible sections with the same wording. Figures open full size.
+
+Presentation only. Inline data models keep their manifest hashes; no data or
+statistics changed.
+
 v1.45 — Reader layout: phone charts, compact header, one History chart at a time
 
 Charts (history lines, bucket and class heatmaps, reference-group lines, overview)
