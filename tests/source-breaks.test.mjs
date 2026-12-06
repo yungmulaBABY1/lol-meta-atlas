@@ -39,7 +39,7 @@ test('comparison pairs that cross a source break are withheld', () => {
 });
 
 test('audit page no longer states the cross-period headline', () => {
-  const audit = read('audit.html');
+  const audit = read('methods.html') + read('audit.html');
   for (const phrase of ['supports the visual impression', 'lower in every position', 'in all 150']) assert.ok(!audit.includes(phrase), phrase);
 });
 

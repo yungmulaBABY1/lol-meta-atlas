@@ -1,3 +1,27 @@
+v1.47 — One site navigation; Methods and Timeline hubs; old URLs redirect
+
+Every page now opens with the same bar: Long history · Champion.gg · Timeline ·
+Methods. The Timeline pages (Through time, Milestones and eras, Source catalog) share
+section tabs.
+
+Methods hub: methods.html now holds four sections behind tabs — Sources and methods,
+Champion-pool rules (was eligibility.html), Spread and movement (was audit.html) and
+Sources and licences (was attribution.html). Moved text keeps its wording; the
+eligibility reference blocks are collapsible like the audit ones. The old URLs
+redirect to their section (methods.html#eligibility, #audit, #attribution).
+
+Era evidence is now the "Era evidence" view in Milestones (milestones.html?view=evidence);
+era-evidence.html redirects there and keeps any #ERA_… anchor. Milestones views are
+kept in the link (?view=). The System type filter is now actually hidden outside
+System milestones.
+
+Internal links, the reader footer and the attribution notice point to the new
+locations. Timeline checkboxes, summaries and catalog link have larger tap areas.
+analysis/segment_summaries_config_v1.json still names audit.html; it is frozen and
+that URL redirects.
+
+Presentation only. No data, statistics or inline data models changed.
+
 v1.46 — Caveats stated once; compact Chronology and Audit
 
 Milestones: "Gameplay activation: unresolved. No effect estimate." and "Era

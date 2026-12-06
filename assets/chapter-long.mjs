@@ -184,7 +184,7 @@ window.ATLAS_CHAPTER={"id": "long", "kind": "date", "scope": "Long listed-role h
  const chapter=window.ATLAS_CHAPTER, shell=document.querySelector('.shell'),header=shell.querySelector('header');
  const oldNav=header.querySelector('.header-links'),methodsButton=$('methodButton');methodsButton.textContent='Methods';methodsButton.title='Sources and methods';methodsButton.setAttribute('aria-label','Sources and methods');
  const sourceNav=document.createElement('div');sourceNav.className='source-navigation';sourceNav.innerHTML=`<div class="control"><label for="chapterSource">Source chapter</label><select id="chapterSource"><option value="long">Long history · source-listed roles · 2015–2025</option><option value="championgg">Champion.gg · reported game counts · 2015–2017</option></select></div><a href="timeline.html">Historical timeline</a>`;header.append(sourceNav);$('chapterSource').value=chapter.id;
- const eligibilityLink=document.createElement('a');eligibilityLink.href='eligibility.html';eligibilityLink.textContent='Champion-pool rules';eligibilityLink.hidden=true;sourceNav.append(eligibilityLink);const chronologyLink=document.createElement('a');chronologyLink.href='chronology.html';chronologyLink.href='methods.html';chronologyLink.textContent='Sources & methods';sourceNav.append(chronologyLink);
+ const eligibilityLink=document.createElement('a');eligibilityLink.href='methods.html#eligibility';eligibilityLink.textContent='Champion-pool rules';eligibilityLink.hidden=true;sourceNav.append(eligibilityLink);const chronologyLink=document.createElement('a');chronologyLink.href='chronology.html';chronologyLink.href='methods.html';chronologyLink.textContent='Sources & methods';sourceNav.append(chronologyLink);
  const contract=document.createElement('div');contract.className='source-contract';contract.id='chapterScope';contract.textContent=chapter.scope;header.after(contract);
  const toolbar=shell.querySelector('.toolbar'),oldTimeline=toolbar.nextElementSibling,timeControls=oldTimeline.querySelector('.timeline-controls'),dateLabel=$('patchLabel');
  const controls=document.createElement('section');controls.className='reader-controls';controls.setAttribute('aria-label','Time and table controls');
@@ -354,7 +354,7 @@ window.ATLAS_LANDMARKS=AtlasLandmarks.mount({parent:readerLandmarkHost,data,read
 
 
 // v1.42: presentation changes consume the existing aggregates and source registry.
-const {mountReaderDesign}=await import('./reader-design.mjs?v=1.45');
+const {mountReaderDesign}=await import('./reader-design.mjs?v=1.47');
 const readerDesign=await mountReaderDesign({readContext:()=>({source:SOURCE,keys:P,from:state.start,to:state.end,idx:state.idx,role:state.role,view:savedReaderView})});
 const designBaseRender=render;render=function(){designBaseRender();readerDesign.refresh()};
 const designBaseTrends=renderTrends;renderTrends=function(){designBaseTrends();readerDesign.refreshCharts()};
