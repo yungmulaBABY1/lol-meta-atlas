@@ -1,3 +1,25 @@
+v1.45 — Reader layout: phone charts, compact header, one History chart at a time
+
+Charts (history lines, bucket and class heatmaps, reference-group lines, overview)
+are now drawn at the width they are shown, so 1 SVG unit = 1 CSS pixel and chart
+text stays at 12–14 px on phones and tablets (previously 4–8 px). Phones get fewer
+axis ticks (years on the long history), a taller plot, thinner lines and smaller
+points; charts redraw when the reading width changes. Multi-position line charts
+label each line at its right edge. Charts publish their plot box, which the
+landmark and Dynamic Queue overlays now use.
+
+Header: title, chapter switch and scope line share one row on wide screens; the
+"Jump to" landmark links moved beside "Show patch landmarks". The position
+buttons are hidden on Tables, which already shows all five positions.
+
+History shows one chart at a time (Top & bottom groups / One bucket / All
+buckets); the choice is kept in the link (?chart=). The source-break key is one
+line that still states the bands are not gameplay events; the rest sits under
+"About the bands". Long chart notes in Tables, History and Classes keep their
+first sentence visible, with the remainder under "About this chart".
+
+Presentation only. No data, statistics or saved-view codec changes.
+
 v1.44 — History position filter
 
 Both history-by-position line charts gain a Positions dropdown (All positions by

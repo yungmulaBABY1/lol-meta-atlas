@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.44",
+  "release_version": "NEW25_v1.45",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 4796,
-      "sha256": "b945d64073edd8d02f6668129546cfcf77e6029cd6101046165304f122d752dc"
+      "bytes": 6090,
+      "sha256": "d4801a7276893ca1e9de469a14a93ad39cbb2461752bca169a1309ffdb17e258"
     },
     {
       "path": "README.txt",
@@ -86,13 +86,13 @@
     },
     {
       "path": "assets/chapter-championgg.mjs",
-      "bytes": 74414,
-      "sha256": "e3e411ef821c9bd8e77afcf5f7e925417bfb1edb09dc89d96a2b71129df77915"
+      "bytes": 77510,
+      "sha256": "8fab73642234398b3ae3386b25bc1d2560d9d884061e38a493d814bbd17f5619"
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 77229,
-      "sha256": "11630e76f7983f29e0f0af5cee41636359c61ad75b82da5c51f29f8f9f5d35f5"
+      "bytes": 80541,
+      "sha256": "48328444c14725fe091625f29a9a211da49dc7da50e0aa6495dcf6765c7263a7"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -356,8 +356,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 17677,
-      "sha256": "656d493e563a0a57a21387d1ea6627763e025bfe8ae95fb0e244485e600f61c7"
+      "bytes": 23386,
+      "sha256": "f5262f068325fd5c88811fb948e154e90c18260b65c46765b360bd92244a7a24"
     },
     {
       "path": "assets/reader-labels.js",
@@ -386,8 +386,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 13863,
-      "sha256": "3de84ef7b2c8d8ec41ad4b2e860a57e30456bc739565ffc2616ec226d2e6fc8c"
+      "bytes": 17620,
+      "sha256": "53a37ce96f798982753c3e80b521862a2fa363c009beab155f09e2c5689229d8"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -417,7 +417,7 @@
     {
       "path": "championgg.html",
       "bytes": 30111,
-      "sha256": "a0841ce28acd33df7954d9abd0e9b75603a1933a9f06ca6ca5c2f3fa11f06413"
+      "sha256": "1e318297adadce1bbb2915027294ddc49239db94a8585290643b6f19dbcbb3da"
     },
     {
       "path": "chronology.html",
@@ -437,7 +437,7 @@
     {
       "path": "index.html",
       "bytes": 30914,
-      "sha256": "52d2273bc3c5c52578d05515fdddc285f1e9b8b140598383e8203e402ae4618c"
+      "sha256": "1d3d19b566b5d0237e890a06ae8ad97cd0bbc4a5b3c731484ba1f4f4b17d7900"
     },
     {
       "path": "methods.html",
@@ -455,6 +455,11 @@
       "sha256": "7d376f5311070fddda27c6ca4d8b1bffe70d9aacce017d62908768f2c224b067"
     },
     {
+      "path": "tests/reader-layout.test.mjs",
+      "bytes": 2320,
+      "sha256": "f971e4ae5753c8eb67ef84cc53d124b12e2ac753a76060671b0d27c2a196d6dc"
+    },
+    {
       "path": "tests/source-breaks.test.mjs",
       "bytes": 3309,
       "sha256": "c6f73bd73280c78752e08ea856e957b70ac617c5531ebdd42db46a4ca319919c"
@@ -465,8 +470,8 @@
       "sha256": "6dd978bb9054929c196832bd185cefa4ce0f3698d3f55a2dd7fe5bdf605c9ba6"
     }
   ],
-  "previous_public_commit": "14c8cf97da2885d7360dce6c2f27f106dc064435",
-  "presentation_revision": "History-by-position line charts gain a synced Positions dropdown (default All)",
+  "previous_public_commit": "2ec799adbd58373ffb89aeb79d583806e6d2186a",
+  "presentation_revision": "Charts drawn at displayed width (legible on phones; year ticks, end-of-line position labels); compact header; History shows one chart at a time; long chart notes keep their first sentence visible with the rest under About this chart",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {
