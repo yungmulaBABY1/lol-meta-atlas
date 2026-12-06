@@ -1,0 +1,71 @@
+{
+  "config_id": "NEW25_LONG_SEGMENT_SUMMARIES_V1",
+  "status": "FROZEN_BEFORE_COMPUTATION",
+  "frozen_at_local": "2026-12-05 (US/Pacific), committed before the computation script was run",
+  "authorised_by": "Project owner instruction in review session, 2026-12-05",
+  "purpose": "Replace the exploratory cross-break annual and block figures on audit.html with descriptive summaries computed separately inside each long-history source segment.",
+  "exposure_disclosure": "The analyst has seen the v1.42 annual figure and the exploratory 2015-2017 vs 2018-2025 block comparison. Segment boundaries come from the Gate A structural changepoint table, which uses coverage and formatting features only, not win-rate outcomes.",
+  "inputs": {
+    "pool_payloads_sha256": {
+      "assets/data/long-pool-PRIMARY_QC.json": "bcacc4dd4e297f0b70935bee39fac5054ba3ae92a5d7b1fb6d02edee8a8cd884",
+      "assets/data/long-pool-ENDPOINTS_FLAGGED.json": "87d351e2284322de43fadc4e6fd314b78975cec5047de87f953928d08c6cd896",
+      "assets/data/long-pool-PR_GE_1.json": "26c7e980796c4a5e183e20616cf6870275026fcd4451da436a62ac9d407c9eb9",
+      "assets/data/long-pool-PR_GE_2.json": "49881ea15029717438f608fe386e0128a00194c2ddcbe95731649adc086dc5c8",
+      "assets/data/long-pool-COMMON_LISTED_QC.json": "0cc0cd2ca3b80193c268ac231389b62f9d943e17892dd662d131cc1bb46d4b11"
+    },
+    "long_base_segments_sha256": "10c6e2fa2011861e83ae328f4c646e34051934ea4a6efe5bb8299a438d18cbf0",
+    "segments_source": "assets/data/long-base.json meta.source_segments / source_breaks"
+  },
+  "policies": [
+    "PRIMARY_QC",
+    "ENDPOINTS_FLAGGED",
+    "PR_GE_1",
+    "PR_GE_2",
+    "COMMON_LISTED_QC"
+  ],
+  "roles": [
+    "top",
+    "jungle",
+    "middle",
+    "bottom",
+    "support"
+  ],
+  "unit": "observation (date) x role, using the saved per-observation summary fields; no raw rows",
+  "metrics": {
+    "spread": {
+      "IQR": "WR_IQR (Q75 - Q25), percentage points",
+      "P90_minus_P10": "WR_P90_minus_P10, percentage points",
+      "tail_gap_10pct": "top_10pct_mean_WR - bottom_10pct_mean_WR, percentage points"
+    },
+    "movement": {
+      "raw_quantile_movement": "mean over Q in {q10,q25,median,q75,q90} of |Q(t1) - Q(t0)|",
+      "centered_shape_movement": "mean over Q in {q10,q25,q75,q90} of |(Q - median)(t1) - (Q - median)(t0)|",
+      "median_location_movement": "|median(t1) - median(t0)|"
+    }
+  },
+  "adjacency": "A movement pair is two consecutive observations in meta.patches, both with a non-null summary for the role and policy, both inside the same source segment. Held or missing observations (2017-04-30) break adjacency. No pair crosses a source break.",
+  "summaries": {
+    "segment": "For each policy x role x segment: n, median, P25, P75 across observations (spread) or pairs (movement). Quantiles linear (type 7).",
+    "annual_within_segment": "For each policy x role x calendar-year part inside one segment: the same statistics. A year that contains a break is split into labelled parts."
+  },
+  "suppression": {
+    "segment_min_observations": 6,
+    "segment_min_pairs": 5,
+    "annual_part_min_observations": 6,
+    "annual_part_min_pairs": 5
+  },
+  "display": {
+    "figure": "assets/segment_summaries.png: for IQR and centered shape movement, one panel per role; each segment shown as a separate point (median) with a P25-P75 bar; PRIMARY_QC and PR_GE_1 side by side; no line connects segments.",
+    "table": "assets/data/segment-summaries.json and analysis/segment_summaries.csv carry every policy, role, segment, metric and annual part."
+  },
+  "interpretation_rules": [
+    "Each segment is described on its own. Differences between segments are not interpreted: segments are separated by detected changes in the source itself.",
+    "Values are observed source estimates including sampling noise of unknown and changing size; no latent-balance, volatility or meta-diversity claim.",
+    "No significance tests, intervals, trend fits or pooled 2015-2025 statistics."
+  ],
+  "not_in_scope": [
+    "Champion.gg chapter",
+    "new break detection",
+    "any per-champion output"
+  ]
+}

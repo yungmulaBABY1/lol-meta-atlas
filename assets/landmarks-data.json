@@ -1067,6 +1067,66 @@
       "population_detail": "Gameplay system document; no match sample",
       "statistical_era_start": null,
       "statistical_era_end": null
+    },
+    {
+      "id": "CTX_2016_DYNAMIC_QUEUE",
+      "kind": "format",
+      "domain": "ranked_queue",
+      "title": "Dynamic Queue ranked season (2016)",
+      "display_title": "Dynamic Queue ranked season (2016)",
+      "evidentiary_subtitle": "Ranked queue structure · population context, not a balance change or era boundary.",
+      "anchor": "2016-01-20",
+      "browse_year": "2016",
+      "documentary_anchor_date": "2016-01-20",
+      "context_band": {
+        "start": "2016-01-20",
+        "end": "2016-11-08",
+        "tail_end": "2016-11-20",
+        "start_note": "Ranked season launch reported live 2016-01-20/21; on EUW (and similarly KR) dynamic queue was disabled for a load issue and Solo/Duo temporarily re-enabled, so the start varies by region.",
+        "end_note": "The 2016 ranked season ended as regional clocks moved from November 7 to 8; Flex Queue arrived with 6.22 and Solo/Duo was planned for November 14, with rollout to NA, EUW, EUNE, LAN, LAS, BR, RU and TR reported on November 20."
+      },
+      "date_label": "Reported ranked-season launch: 2016-01-20/21 · season end: 2016-11-07/08 · Solo/Duo rollout reported by 2016-11-20",
+      "patch_keys": [],
+      "description": "For the 2016 ranked season Riot replaced Ranked Solo/Duo and Ranked 5v5 with Dynamic Queue, which let players queue for ranked in groups of one to five. Solo/Duo returned in the 2017 preseason alongside Flex Queue.",
+      "status": "DOCUMENTED_FORMAT",
+      "sources": [
+        {
+          "id": "SR20_2016_01_21_SEASON_START",
+          "label": "Surrender at 20 (reprints Riot posts)",
+          "url": "https://surrenderat20.net/2016/01/red-post-collection-2016-season-start.html",
+          "date": "2016-01-21",
+          "capture": ""
+        },
+        {
+          "id": "SR20_2016_11_08_SEASON_END",
+          "label": "Surrender at 20 (reprints Riot posts)",
+          "url": "https://www.surrenderat20.net/2016/11/red-post-collection-2016-ranked-season.html",
+          "date": "2016-11-08",
+          "capture": ""
+        },
+        {
+          "id": "SR20_2016_11_20_SOLO_DUO_ROLLOUT",
+          "label": "Surrender at 20 (reprints Riot posts)",
+          "url": "https://www.surrenderat20.net/2016/11/red-post-collection-december-sales.html",
+          "date": "2016-11-20",
+          "capture": ""
+        },
+        {
+          "id": "WIKI_SEASON_2016",
+          "label": "League of Legends Wiki: Season 2016",
+          "url": "https://wiki.leagueoflegends.com/en-us/Season_6",
+          "date": "",
+          "capture": ""
+        }
+      ],
+      "qualifications": [
+        "Start and end dates are reported dates and varied by region; they are not verified activation times for every server.",
+        "The long-history source mixes Normal and Ranked games and does not report queue shares, so this band describes the ranked queue structure, not the composition of any observation.",
+        "A context band is not a structural source break and does not split lines; it does not estimate an effect."
+      ],
+      "record_kind": "ranked_queue_format_change",
+      "statistical_era_start": null,
+      "statistical_era_end": null
     }
   ],
   "selection": "Inherited records plus user-proposed documentary anchors; no statistical-outcome selection. Undated patch records are not assigned fabricated calendar dates.",
