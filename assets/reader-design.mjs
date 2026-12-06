@@ -64,7 +64,7 @@ export async function mountReaderDesign({readContext}) {
 
   const methodology = document.createElement('details'); methodology.className = 'atlas-methodology';
   methodology.id = 'sources-methodology';
-  methodology.innerHTML = '<summary>Sources & methodology</summary><div class="atlas-methodology-body"><p>Each source has its own population, champion pool and time windows. Missing values are not zero. Documentary dates do not establish effects or era boundaries.</p><nav class="reader-support-links" aria-label="Source documentation"><a href="methods.html">Source definitions</a><a href="attribution.html">Attribution & licences</a><a href="eligibility.html">Champion-pool rules</a><a href="audit.html">Audit summaries</a><a href="era-evidence.html">Historical evidence</a><a href="chronology.html">Full source catalog</a></nav></div>';
+  methodology.innerHTML = '<summary>Sources & methodology</summary><div class="atlas-methodology-body"><p>Each source has its own population, champion pool and time windows. Missing values are not zero. Documentary dates do not establish effects or era boundaries.</p><nav class="reader-support-links" aria-label="Source documentation"><a href="methods.html">Source definitions</a><a href="methods.html#eligibility">Champion-pool rules</a><a href="methods.html#audit">Spread and movement limits</a><a href="methods.html#attribution">Attribution & licences</a><a href="milestones.html?view=evidence">Historical evidence</a><a href="chronology.html">Full source catalog</a></nav></div>';
   footer.prepend(methodology);
   const methodBody = methodology.querySelector('.atlas-methodology-body');
   methodBody.append(document.getElementById('chapterScope'));
@@ -87,7 +87,7 @@ export async function mountReaderDesign({readContext}) {
     quick.innerHTML = source === 'championgg'
       ? '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="championgg.html?landmark=M_V1_17_S_5_22#sv=1&chapter=championgg&role=bottom&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.22">5.22 Marksmen</a><a href="championgg.html?landmark=M_V1_17_S_6_9#sv=1&chapter=championgg&role=middle&from=6.2&to=6.21&view=history&elig=QC_N_GE_1000&patch=6.9">6.9 Mages</a><a href="championgg.html?landmark=M_V1_17_S_6_22#sv=1&chapter=championgg&role=middle&from=6.19&to=6.24&view=history&elig=QC_N_GE_1000&patch=6.22">6.22 Assassins</a>'
       : '<span>Jump to:</span><a href="championgg.html?landmark=M_V1_17_S_5_16#sv=1&chapter=championgg&role=top&from=5.10&to=5.24&view=history&elig=QC_N_GE_1000&patch=5.16">5.16 Juggernauts</a><a href="index.html?landmark=M_V1_17_S_7_22#sv=1&chapter=long&role=top&from=2017-01-14&to=2017-12-23&view=history&elig=PR_GE_1&date=2017-01-14">7.22 Runes</a><a href="index.html?landmark=M_V1_17_S_12_10#sv=1&chapter=long&role=top&from=2022-01-12&to=2022-12-17&view=history&elig=PR_GE_1&date=2022-05-26">12.10 Durability</a>';
-    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.45'); link.href = url.pathname + url.search + url.hash; }
+    for (const link of quick.querySelectorAll('a')) { const url = new URL(link.href); url.searchParams.set('release','1.47'); link.href = url.pathname + url.search + url.hash; }
     sources.after(quick); quick.after(scope);
   }
   // All chart guides use the same setting; preserve it in the URL query without
@@ -301,7 +301,7 @@ export async function mountReaderDesign({readContext}) {
     for (const a of sources.querySelectorAll('[data-chapter-link]')) {
       if (a.dataset.chapterLink === 'timeline') continue;
       const target = a.dataset.chapterLink, view = c.view === 'popularity' && target === 'long' ? 'tables' : c.view;
-      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.45' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
+      a.href = (target === 'long' ? 'index.html' : 'championgg.html') + '?release=1.47' + (enabled ? '&landmarks=1' : '') + '#role=' + encodeURIComponent(c.role) + '&view=' + encodeURIComponent(view);
     }
     legacyEvents.setAttribute('aria-pressed', String(c.view === 'events'));
     if (c.view === 'events') methodology.open = true;

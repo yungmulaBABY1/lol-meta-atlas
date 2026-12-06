@@ -1,6 +1,6 @@
 {
   "schema": "NEW25_AGGREGATE_RELEASE_1",
-  "release_version": "NEW25_v1.46",
+  "release_version": "NEW25_v1.47",
   "input_render_version": "NEW25_v1.40",
   "baseline_source_commit": "60988c14ebe19e980ee1abca3dd54e767f3b567f",
   "build_checkout_commit": "7c67939494bbcb0be65dd11a0481473e12061060",
@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 7316,
-      "sha256": "bebcf02cb00056481eacd77f37855ef07adb89cac3acd3e7efc84707cfb83eb4"
+      "bytes": 8597,
+      "sha256": "f2380e4248f0825ebbdba5f6068375e6c329e30b893b002632778a00379979e1"
     },
     {
       "path": "README.txt",
@@ -61,8 +61,8 @@
     },
     {
       "path": "assets/aggregate-notice.js",
-      "bytes": 657,
-      "sha256": "abf51af9ddde1ce25b96e8a9ad6a5cf4af6dd02673200ed384d4fc9cb562c1a6"
+      "bytes": 665,
+      "sha256": "3113448e7dfda05413c4c365eb21f12b09b9b69b5ad621db28fb1e9a6e482c94"
     },
     {
       "path": "assets/annual_primary.png",
@@ -86,13 +86,13 @@
     },
     {
       "path": "assets/chapter-championgg.mjs",
-      "bytes": 77510,
-      "sha256": "8fab73642234398b3ae3386b25bc1d2560d9d884061e38a493d814bbd17f5619"
+      "bytes": 77518,
+      "sha256": "812b03b4fc0bb4cafa4c4748ae47bf105ab62563c402dced01310cb78578d99a"
     },
     {
       "path": "assets/chapter-long.mjs",
-      "bytes": 80541,
-      "sha256": "48328444c14725fe091625f29a9a211da49dc7da50e0aa6495dcf6765c7263a7"
+      "bytes": 80549,
+      "sha256": "6ea7fe901f580d4e5bcdac327a2353d716b2255686de811f6b3e634fe782eba4"
     },
     {
       "path": "assets/composition-championgg.json",
@@ -356,8 +356,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 23386,
-      "sha256": "f5262f068325fd5c88811fb948e154e90c18260b65c46765b360bd92244a7a24"
+      "bytes": 23433,
+      "sha256": "d0050f81a01f66cb4d1761dc4e27b246a0341cdfa12284287ba4fdbd57cd8d52"
     },
     {
       "path": "assets/reader-labels.js",
@@ -386,8 +386,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 19406,
-      "sha256": "9f19ce1bb76b8b91bd34ab1b4250219bbf91f7a3771d330ca5a4bb83aee22e82"
+      "bytes": 21006,
+      "sha256": "94ba5a5dc6399c5e851a169ab311f783d02efc142a558d0719b86a8a6142d543"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -406,48 +406,48 @@
     },
     {
       "path": "attribution.html",
-      "bytes": 2463,
-      "sha256": "458991e611cbb3b26defafe67c27f3b0bdb00f1f1dc0ea557e203ced0de78ac3"
+      "bytes": 619,
+      "sha256": "75eabb8616dbd29f5f07fec1d40a4a811d2c7f27bc0e6def8ba97a28c6c098e9"
     },
     {
       "path": "audit.html",
-      "bytes": 9802,
-      "sha256": "85194c2c13cd6fc88db06233755178265b5329b6faa357505959cade400ff537"
+      "bytes": 593,
+      "sha256": "2673a0e07e01b29c04440bd68f58283c21726d6735a0a1cfa110783148980bf2"
     },
     {
       "path": "championgg.html",
-      "bytes": 30111,
-      "sha256": "c7ffa3cf26878ef170441ec531e20cf034931956f8642a44f7f33075ad6c077e"
+      "bytes": 30415,
+      "sha256": "a8a705da42010519c9816b8f209e2ea46ecaa66d5d2b1e5556a337c27b1bcd1d"
     },
     {
       "path": "chronology.html",
-      "bytes": 7920,
-      "sha256": "0d131d130f35906bef8c94b40a6bf6525991f2f94b129b064a2e4f53717ed612"
+      "bytes": 8182,
+      "sha256": "4c8b60cc91d2c4695710d44d0d1b23f4817c59f60f309d6435358ffd28a3c097"
     },
     {
       "path": "eligibility.html",
-      "bytes": 4647,
-      "sha256": "8fdad0209dd1019f676d69b3dfcb98d9f7fc00148f0f7c2a82aaf77e07e7b3f0"
+      "bytes": 617,
+      "sha256": "6fe19e4897f05bf10a45f93f2eb66bed46e55768d9699cd8774d6df2dce1056c"
     },
     {
       "path": "era-evidence.html",
-      "bytes": 13140,
-      "sha256": "c4d6002968b0f028bc4705df9b7b3957e4c9e6431eb95bc53ebfc23a4c3d8a2c"
+      "bytes": 643,
+      "sha256": "e7cdd39284c16db47032d60934b0234336577e52cc0244174d9a783505ff57f7"
     },
     {
       "path": "index.html",
-      "bytes": 30914,
-      "sha256": "30bfaaa3b3f7657ce76423c5d3cd881878fde73ba200353f4f78bffafb2304ef"
+      "bytes": 31218,
+      "sha256": "eae962933e77cacb76b1cee3874c202f2f7a188347dcb3f3e357c536b0817f43"
     },
     {
       "path": "methods.html",
-      "bytes": 8765,
-      "sha256": "616d6681fd1933bfb64237769fcb46254231f20fde1df30bc5bdd65769d7b270"
+      "bytes": 25615,
+      "sha256": "9f62f9348697b5e2c211344f115439029279938f2b4c42c68f9e2f06e51c4e1b"
     },
     {
       "path": "milestones.html",
-      "bytes": 403385,
-      "sha256": "a8726341e0ebd2a47dac5a478444622f8ea6874616ae2ea34f6f66db4eb6d84c"
+      "bytes": 416911,
+      "sha256": "b879745e8a9c34d419abeb9b4fd34fdd364e4168c96fc79b4d54681c6f62e9af"
     },
     {
       "path": "tests/documentary-guides.test.mjs",
@@ -456,27 +456,32 @@
     },
     {
       "path": "tests/reader-layout.test.mjs",
-      "bytes": 2334,
-      "sha256": "0c9717b9cae5d38a6bbc25834df5a0f2b459b4c9b9aec92af610877de5485b77"
+      "bytes": 2348,
+      "sha256": "d2d4bc65b8a7dbca029b39185b38a05007eaf145482881dfbb083a8dd4af5679"
     },
     {
       "path": "tests/secondary-pages.test.mjs",
-      "bytes": 2619,
-      "sha256": "5e99da10644d6a379a105f9ee39f6016476e19c4cd862745a0d572f9da7f8c2c"
+      "bytes": 2888,
+      "sha256": "0009dc3f7327627b78a4fe44c1ad618692ed709c3814a3ab3b6dc4c05432ba07"
+    },
+    {
+      "path": "tests/site-hubs.test.mjs",
+      "bytes": 2849,
+      "sha256": "4754480702a29fe6f3fcc229d9e60c6a9992351915c997460a456d68e9d2018b"
     },
     {
       "path": "tests/source-breaks.test.mjs",
-      "bytes": 3309,
-      "sha256": "c6f73bd73280c78752e08ea856e957b70ac617c5531ebdd42db46a4ca319919c"
+      "bytes": 3332,
+      "sha256": "990969627dd188e0df3e6b573365b20fa775b709e5e0b5e44bccb31b28f6cbb2"
     },
     {
       "path": "timeline.html",
-      "bytes": 246513,
-      "sha256": "6dd978bb9054929c196832bd185cefa4ce0f3698d3f55a2dd7fe5bdf605c9ba6"
+      "bytes": 247175,
+      "sha256": "9d1d2782bc9e2d591980a6430db79505e318c21b4656b886ec2148f70cf636ab"
     }
   ],
-  "previous_public_commit": "bacda26e99a2207afdfc887f160e0fa65265f328",
-  "presentation_revision": "Repeated card caveats stated once per page (Milestones, Era evidence, Chronology); Chronology as compact expandable rows, 20 per page; Audit leads with the within-segment figure, METRICS and LIMITS collapsible",
+  "previous_public_commit": "4d97976e9abc2731254fa3321f0d0af488fa20a4",
+  "presentation_revision": "Shared site navigation; Methods hub (eligibility, audit, attribution as sections, old URLs redirect); Era evidence as a Milestones view (old URL redirects); Timeline section tabs",
   "publication_target": "https://yungmulababy1.github.io/lol-meta-atlas/",
   "preserved_assets": [
     {
