@@ -22,6 +22,23 @@ links stay inside 5.10–7.11; optional landmark badge beside the selected
 date/patch (only while landmarks are on); chronology filter for patches with a
 documented system landmark; legacy layout hidden until hydration.
 
+Within-segment summaries (frozen before computation): analysis/
+segment_summaries_config_v1.json was committed before analysis/
+segment_summaries.py existed. The script verifies input hashes, then computes
+IQR, P90-P10, top/bottom 10% gap and three movement measures inside each source
+segment S1-S5 (and annual parts within a segment) for all five long-history
+pools, from saved per-observation summaries only. Outputs:
+assets/data/segment-summaries.json, analysis/segment_summaries.csv and
+assets/segment_summaries.png, shown on audit.html. No cross-segment comparison
+is interpreted; no tests or trend fits.
+
+Dynamic Queue context: a dated, sourced registry record (CTX_2016_DYNAMIC_QUEUE)
+draws a light always-on band on long-history charts for the 2016 Dynamic Queue
+ranked season (reported 2016-01-20/21 to 2016-11-07/08; fainter tail to the
+reported Solo/Duo rollout by 2016-11-20). It is population context, not a
+source break, and does not split lines. Landmark navigator gains a "Ranked
+queue context" group.
+
 championgg-base.json scope string updated (no longer "private prototype").
 No statistical value, eligibility rule or saved summary changed. Statistical JSON
 payloads are byte-identical to v1.42.2; only long-base.json and

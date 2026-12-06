@@ -47,3 +47,22 @@ test('Champion.gg metadata no longer describes a private prototype', () => {
   const scope = JSON.parse(read('assets/data/championgg-base.json')).meta.scope;
   assert.doesNotMatch(scope, /Private presentation prototype|No public hosting/);
 });
+
+test('segment summaries come from the frozen config and never pair across a break', () => {
+  const cfg = JSON.parse(read('analysis/segment_summaries_config_v1.json'));
+  const out = JSON.parse(read('assets/data/segment-summaries.json'));
+  assert.equal(cfg.status, 'FROZEN_BEFORE_COMPUTATION');
+  assert.equal(out.config_id, cfg.config_id);
+  for (const r of out.records) {
+    const seg = base.source_segments.find(s => s.id === r.segment);
+    assert.ok(r.first >= seg.first && r.last <= seg.last, `${r.segment} ${r.first}-${r.last}`);
+  }
+});
+
+test('Dynamic Queue context record is dated, sourced and not a break', () => {
+  const items = JSON.parse(read('assets/landmarks-data.json')).items;
+  const dq = items.find(i => i.id === 'CTX_2016_DYNAMIC_QUEUE');
+  assert.ok(dq && dq.context_band.start < dq.context_band.end && dq.context_band.end <= dq.context_band.tail_end);
+  assert.ok(dq.sources.length >= 3);
+  assert.ok(!base.source_breaks.some(b => b.before >= dq.context_band.start && b.after <= dq.context_band.tail_end));
+});

@@ -31,8 +31,8 @@
     },
     {
       "path": "CHANGELOG.txt",
-      "bytes": 3316,
-      "sha256": "a33341a95368d7e57e870e582c5f9e09b4fb1f379c334d7e014adbdd3ea924b8"
+      "bytes": 4336,
+      "sha256": "3ca5a070dad475696b26f6cdd6b6368b170a1732d5c3192c7381607f24840fa0"
     },
     {
       "path": "README.txt",
@@ -43,6 +43,21 @@
       "path": "TAXONOMY_ATTRIBUTION.txt",
       "bytes": 1112,
       "sha256": "e33470861403005b1e255c4225796f7ab86514fa0935dbb134fc748d37c91603"
+    },
+    {
+      "path": "analysis/segment_summaries.csv",
+      "bytes": 335800,
+      "sha256": "785239a509ed7d612650e388c92f19704e0eec94cbd96a53275ce610e59dd7ee"
+    },
+    {
+      "path": "analysis/segment_summaries.py",
+      "bytes": 7749,
+      "sha256": "f5a2b5afb754446572ec7b8cbd0d1a0ae90479ee155c0618dcf2998d307af4ef"
+    },
+    {
+      "path": "analysis/segment_summaries_config_v1.json",
+      "bytes": 4095,
+      "sha256": "08ca48605078dae59e2d69a9cc68c3f29b720bc0cf86ccbce553b005d4943838"
     },
     {
       "path": "assets/aggregate-notice.js",
@@ -245,6 +260,11 @@
       "sha256": "77cb5e28c47db141a51bdc482eed0896848c97e4a5198793db3bd8f7a7e0fda5"
     },
     {
+      "path": "assets/data/segment-summaries.json",
+      "bytes": 421029,
+      "sha256": "095192c8044c399e23403de9e82d3ce2b92b23f625012f2e570254e894d76e70"
+    },
+    {
       "path": "assets/data/thresholds-championgg-ALL_PUBLISHED_FLAGGED.json",
       "bytes": 24977,
       "sha256": "04afb6ae8e5d9daf191c225eb2972b4b0b855e75b316af38ae046f6336bc3999"
@@ -291,13 +311,13 @@
     },
     {
       "path": "assets/landmarks-data.json",
-      "bytes": 46015,
-      "sha256": "65618401b7b9189758a034eb8a678530e021907ba92454871d37c4eaab41610a"
+      "bytes": 49190,
+      "sha256": "b950571871420b44cc438b20bcb707a0b8b54ea54dd81121597de615029ffb75"
     },
     {
       "path": "assets/landmarks.js",
-      "bytes": 7198,
-      "sha256": "0679a355dafa74111ae02f756edaf7209446fbd8b19d9725d5e16527454e11b3"
+      "bytes": 7264,
+      "sha256": "85ac4a6cd23e5e688994c75390c5c01e48ed76933dc6452809442dd48d959c44"
     },
     {
       "path": "assets/load-data.mjs",
@@ -336,8 +356,8 @@
     },
     {
       "path": "assets/reader-design.mjs",
-      "bytes": 15407,
-      "sha256": "37136b60a6c30fcc70322de4de95cb69b9549afbd89d4479dfab6bb498fa5f5b"
+      "bytes": 17677,
+      "sha256": "58a8925970a3a07fe7897206e7c08dc6889c74793aeb06916b1ef974867e1357"
     },
     {
       "path": "assets/reader-labels.js",
@@ -348,6 +368,11 @@
       "path": "assets/reader.css",
       "bytes": 1822,
       "sha256": "850e306d7a9fa7ea765c2ddc7e6d8560445b1e886c2ecefc977e63491dc5f526"
+    },
+    {
+      "path": "assets/segment_summaries.png",
+      "bytes": 108982,
+      "sha256": "80aeae921948448f5cb66e2b58e3b0907d31686d8ad3bcc6f2ef638749a33ba8"
     },
     {
       "path": "assets/sensitivity_ratios.png",
@@ -361,8 +386,8 @@
     },
     {
       "path": "assets/theme.css",
-      "bytes": 13448,
-      "sha256": "471247a2c757326b3be31f412b6c0e68f008c2fc21bb68ba18c0a6110e11986f"
+      "bytes": 13735,
+      "sha256": "7035442947a527d39acb143135b8eb96e2b41592662f76fc7fbd2ac7e0813ac6"
     },
     {
       "path": "assets/threshold-index.mjs",
@@ -386,8 +411,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 7352,
-      "sha256": "4dd9b24807e2027f3c73a99d9d9bf442e4cd36eb1932f9992b995f0e21d62fa8"
+      "bytes": 8901,
+      "sha256": "f79b9fb0c93d25a30c83b99ceeffb212f84249c020e94ebe4c1a67bd5dffb52f"
     },
     {
       "path": "championgg.html",
@@ -416,8 +441,8 @@
     },
     {
       "path": "methods.html",
-      "bytes": 8476,
-      "sha256": "1ead2d929535e88e26aa0b75da579b102603bd2f2a29001448874f07da174ef0"
+      "bytes": 8765,
+      "sha256": "616d6681fd1933bfb64237769fcb46254231f20fde1df30bc5bdd65769d7b270"
     },
     {
       "path": "milestones.html",
@@ -431,8 +456,8 @@
     },
     {
       "path": "tests/source-breaks.test.mjs",
-      "bytes": 2272,
-      "sha256": "8a20c18edb07da63315bcb6577e536670e9923e8d7b654ba8fb9a66ba01c5e0a"
+      "bytes": 3309,
+      "sha256": "c6f73bd73280c78752e08ea856e957b70ac617c5531ebdd42db46a4ca319919c"
     },
     {
       "path": "timeline.html",
@@ -704,7 +729,19 @@
   ],
   "metadata_changes": [
     "assets/data/long-base.json: added source_segments, source_breaks, source_soft_marks, source_break_provenance (from Gate A v1.1 structural_break_candidates.csv)",
-    "assets/data/championgg-base.json: meta.scope text"
+    "assets/data/championgg-base.json: meta.scope text",
+    "assets/landmarks-data.json: added CTX_2016_DYNAMIC_QUEUE ranked-queue context record"
   ],
-  "v143_patch_note": "Applied as a direct source patch; the v1.42 builder was not rerun."
+  "v143_patch_note": "Applied as a direct source patch; the v1.42 builder was not rerun.",
+  "new_analysis": {
+    "config": "analysis/segment_summaries_config_v1.json",
+    "config_sha256": "08ca48605078dae59e2d69a9cc68c3f29b720bc0cf86ccbce553b005d4943838",
+    "freeze_commit": "f41bbae",
+    "outputs": [
+      "assets/data/segment-summaries.json",
+      "analysis/segment_summaries.csv",
+      "assets/segment_summaries.png"
+    ],
+    "note": "Derived only from existing saved per-observation summaries; existing statistical payloads unchanged."
+  }
 }
